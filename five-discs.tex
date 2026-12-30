@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz,float,placeins}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Five equal discs can collide twenty-one times},pdfauthor={Ben Marsh}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Max}{\operatorname{Max}}
+\raggedbottom
+\title{Five equal discs can collide twenty-one times}
+\author{Ben Marsh\thanks{Contact: \url{https://github.com/AcuitySync-Ben/five-discs/issues}}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Five equal hard discs move freely in the plane, with no walls, and bounce off each other elastically. How many collisions can there be in all of time? The best published counts I know of, both in a recent preprint of Duncan, are 18 in the plane and 19 in three dimensions. I give starting positions and velocities, with six decimals each, that lead to exactly 21 collisions in the plane. A second start needs only three decimals and leads to exactly 20. Both counts are proved by computer with interval arithmetic, which keeps a lower and an upper limit for every number, so that rounding cannot change the result. I do not claim that 21 is the maximum, and I expect larger counts to appear soon.
+\end{abstract}
+
+\section{The question}
+
+Take $n$ hard balls in $\mathbb R^d$ of equal size and mass. They move in straight lines at constant speed except when two of them meet. When two meet, they exchange the parts of their velocities that lie along the line between their centres. There are no walls and no other forces, and the balls never overlap. Follow the motion for all time, forwards and backwards, and count the collisions.
+
+Two balls graze if they touch without pushing each other. I leave out motions with a grazing contact and motions in which two collisions happen at the same moment. Write $\Max(n,d)$ for the largest count among all other motions.
+
+Every such motion has finitely many collisions \cite{vaserstein}, and there is a bound that depends only on $n$ \cite{bfk}. That bound is $(32n^{3/2})^{n^2}$, which for five balls is about $7\cdot10^{63}$. Better bounds for large $n$ are in \cite{burdzy} and in a very recent preprint \cite{shelley}. On a line, two equal balls that meet simply swap their velocities, and the maximum is $n(n-1)/2$, one collision for each pair. For three balls the maximum is four in the plane and in every higher dimension \cite{murphycohen}. For four or more balls in the plane it is not known.
+
+The lower bounds in the plane have grown in three steps. Burdzy and Duarte \cite{burdzyduarte} built motions with more than $n^3/27$ collisions. In October 2026 Qiu \cite{qiu} found motions whose number of collisions grows exponentially with $n$, as Burago and Ivanov \cite{buragoivanov} had done in three dimensions. In November 2026 Duncan \cite{duncan} improved on Qiu's count for every $n\ge4$. The same preprint comes with exact starting data for particular sizes and a program that checks them. Its counts in the plane begin with 10 for four discs, 18 for five and 33 for six. For five balls in three dimensions it has 19.
+
+\section{The result}
+
+\begin{theorem}\label{main}
+The five discs in Table~\ref{start} have exactly 21 collisions, 15 before time $0$ and 6 after. The five discs in Table~\ref{start20} have exactly 20, 10 before time $0$ and 10 after. In particular, $\Max(5,d)\ge 21$ for every $d\ge2$.
+\end{theorem}
+
+In both tables the discs have diameter~$1$, disc D starts at rest at the origin, and the numbers are exact as printed. Figure~\ref{start-fig} shows the start with 21 collisions.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+Disc & \multicolumn{1}{c}{$x$} & \multicolumn{1}{c}{$y$} & \multicolumn{1}{c}{$v_x$} & \multicolumn{1}{c}{$v_y$}\\
+\midrule
+A & $-0.932343$ & $-1.701476$ & $-0.397407$ & $-1.081822$\\
+B & $-0.765321$ & $-0.643649$ & $0.559313$ & $-0.665770$\\
+C & $-0.449602$ & $0.893229$ & $4.071070$ & $2.044665$\\
+D & $0$ & $0$ & $0$ & $0$\\
+E & $0.895156$ & $0.445753$ & $-0.056434$ & $0.113354$\\
+\bottomrule
+\end{tabular}
+\caption{Five discs of diameter 1 with exactly 21 collisions.}
+\label{start}
+\end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+Disc & \multicolumn{1}{c}{$x$} & \multicolumn{1}{c}{$y$} & \multicolumn{1}{c}{$v_x$} & \multicolumn{1}{c}{$v_y$}\\
+\midrule
+A & $1.464$ & $0.883$ & $2.924$ & $0.224$\\
+B & $1.000$ & $-0.016$ & $-0.483$ & $3.848$\\
+C & $-0.100$ & $-0.995$ & $-0.853$ & $0.047$\\
+D & $0$ & $0$ & $0$ & $0$\\
+E & $-0.918$ & $0.402$ & $-0.512$ & $-0.254$\\
+\bottomrule
+\end{tabular}
+\caption{Five discs of diameter 1 with exactly 20 collisions, in the order DE, AE, DE, BC, CD, BC, AD, CD, DE, CD, BD, CD, AB, DE, CD, BD, CD, DE, CD, CE.}
+\label{start20}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.55,>=stealth]
+\draw[thick,fill=black!6] (-0.932343,-1.701476) circle (0.5);
+\draw[thick,fill=black!6] (-0.765321,-0.643649) circle (0.5);
+\draw[thick,fill=black!6] (-0.449602,0.893229) circle (0.5);
+\draw[thick,fill=black!6] (0.000000,0.000000) circle (0.5);
+\draw[thick,fill=black!6] (0.895156,0.445753) circle (0.5);
+\draw[->,semithick] (-0.932343,-1.701476) -- (-1.043617,-2.004386);
+\fill (-0.932343,-1.701476) circle (0.018);
+\node[font=\small] at (-0.873724,-1.541902) {A};
+\draw[->,semithick] (-0.765321,-0.643649) -- (-0.608713,-0.830065);
+\fill (-0.765321,-0.643649) circle (0.018);
+\node[font=\small] at (-0.874671,-0.513486) {B};
+\draw[->,semithick] (-0.449602,0.893229) -- (0.690298,1.465735);
+\fill (-0.449602,0.893229) circle (0.018);
+\node[font=\small] at (-0.601518,0.816930) {C};
+\node[font=\small] at (0.000000,0.000000) {D};
+\draw[->,semithick] (0.895156,0.445753) -- (0.879354,0.477492);
+\fill (0.895156,0.445753) circle (0.018);
+\node[font=\small] at (0.695156,0.445753) {E};
+\end{tikzpicture}
+\caption{The start in Table~\ref{start}. The arrows show the direction and relative size of the velocities. E moves so slowly that only the head of its arrow can be seen. D is at rest. It is almost in contact with B, C and E: the three gaps are $1.3\cdot10^{-7}$, $2.4\cdot10^{-9}$ and $6.7\cdot10^{-10}$.}
+\label{start-fig}
+\end{figure}
+
+The 21 collisions happen in the following order. The vertical bar marks time 0.
+\[
+\begin{gathered}
+\text{AE,\ DE,\ AD,\ DE,\ BD,\ AB,\ DE,\ BD,\ DE,\ BC,\ BD,}\\
+\text{AB,\ DE,\ BD,\ DE}\ \big|\ \text{CD,\ DE,\ BD,\ DE,\ CE,\ BE}
+\end{gathered}
+\]
+Table~\ref{events} lists the times and Figure~\ref{ladder} shows the order.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{rcrr@{\quad}rcrr@{\quad}rcrr}
+\toprule
+No. & Pair & \multicolumn{1}{c}{Time} & \multicolumn{1}{c@{\quad}}{Speed} & No. & Pair & \multicolumn{1}{c}{Time} & \multicolumn{1}{c@{\quad}}{Speed} & No. & Pair & \multicolumn{1}{c}{Time} & \multicolumn{1}{c@{}}{Speed}\\
+\midrule
+1 & AE & $-14.737$ & $0.0367$ & 8 & BD & $-0.24572$ & $0.0418$ & 15 & DE & $-6.6459\cdot10^{-5}$ & $9.59\cdot10^{-6}$\\
+2 & DE & $-1.8867$ & $0.148$ & 9 & DE & $-0.24411$ & $0.0207$ & 16 & CD & $6.0550\cdot10^{-7}$ & $0.00399$\\
+3 & AD & $-1.8143$ & $0.389$ & 10 & BC & $-0.23309$ & $0.951$ & 17 & DE & $1.2494\cdot10^{-4}$ & $4.40\cdot10^{-6}$\\
+4 & DE & $-0.91313$ & $0.00523$ & 11 & BD & $-0.22357$ & $0.0248$ & 18 & BD & $4.9760\cdot10^{-4}$ & $8.53\cdot10^{-5}$\\
+5 & BD & $-0.43894$ & $0.0371$ & 12 & AB & $-0.14025$ & $0.447$ & 19 & DE & $5.3693\cdot10^{-4}$ & $7.15\cdot10^{-5}$\\
+6 & AB & $-0.37116$ & $0.308$ & 13 & DE & $-4.5841\cdot10^{-4}$ & $1.36\cdot10^{-4}$ & 20 & CE & $0.17782$ & $0.990$\\
+7 & DE & $-0.24732$ & $0.0210$ & 14 & BD & $-4.2547\cdot10^{-4}$ & $1.56\cdot10^{-4}$ & 21 & BE & $93.281$ & $0.00944$\\
+\bottomrule
+\end{tabular}
+\caption{The 21 collisions. ``Speed'' is the speed at which the two centres approach each other just before the collision. The times are rounded to five digits and the speeds to three.}
+\label{events}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\draw[gray] (0.2,4) -- (21.8,4); \node[left,font=\small] at (0.1,4) {A};
+\draw[gray] (0.2,3) -- (21.8,3); \node[left,font=\small] at (0.1,3) {E};
+\draw[gray] (0.2,2) -- (21.8,2); \node[left,font=\small] at (0.1,2) {D};
+\draw[gray] (0.2,1) -- (21.8,1); \node[left,font=\small] at (0.1,1) {B};
+\draw[gray] (0.2,0) -- (21.8,0); \node[left,font=\small] at (0.1,0) {C};
+\draw[dashed] (15.5,-0.55) -- (15.5,4.45); \node[below,font=\footnotesize] at (15.5,-0.5) {time $0$};
+\draw[thick] (1,4) -- (1,3); \fill (1,4) circle (2pt) (1,3) circle (2pt); \node[above,font=\tiny] at (1,4.15) {1};
+\draw[thick] (2,2) -- (2,3); \fill (2,2) circle (2pt) (2,3) circle (2pt); \node[above,font=\tiny] at (2,4.15) {2};
+\draw[thick] (3,4) -- (3,2); \fill (3,4) circle (2pt) (3,2) circle (2pt); \node[above,font=\tiny] at (3,4.15) {3};
+\draw[thick] (4,2) -- (4,3); \fill (4,2) circle (2pt) (4,3) circle (2pt); \node[above,font=\tiny] at (4,4.15) {4};
+\draw[thick] (5,1) -- (5,2); \fill (5,1) circle (2pt) (5,2) circle (2pt); \node[above,font=\tiny] at (5,4.15) {5};
+\draw[thick] (6,4) -- (6,1); \fill (6,4) circle (2pt) (6,1) circle (2pt); \node[above,font=\tiny] at (6,4.15) {6};
+\draw[thick] (7,2) -- (7,3); \fill (7,2) circle (2pt) (7,3) circle (2pt); \node[above,font=\tiny] at (7,4.15) {7};
+\draw[thick] (8,1) -- (8,2); \fill (8,1) circle (2pt) (8,2) circle (2pt); \node[above,font=\tiny] at (8,4.15) {8};
+\draw[thick] (9,2) -- (9,3); \fill (9,2) circle (2pt) (9,3) circle (2pt); \node[above,font=\tiny] at (9,4.15) {9};
+\draw[thick] (10,1) -- (10,0); \fill (10,1) circle (2pt) (10,0) circle (2pt); \node[above,font=\tiny] at (10,4.15) {10};
+\draw[thick] (11,1) -- (11,2); \fill (11,1) circle (2pt) (11,2) circle (2pt); \node[above,font=\tiny] at (11,4.15) {11};
+\draw[thick] (12,4) -- (12,1); \fill (12,4) circle (2pt) (12,1) circle (2pt); \node[above,font=\tiny] at (12,4.15) {12};
+\draw[thick] (13,2) -- (13,3); \fill (13,2) circle (2pt) (13,3) circle (2pt); \node[above,font=\tiny] at (13,4.15) {13};
+\draw[thick] (14,1) -- (14,2); \fill (14,1) circle (2pt) (14,2) circle (2pt); \node[above,font=\tiny] at (14,4.15) {14};
+\draw[thick] (15,2) -- (15,3); \fill (15,2) circle (2pt) (15,3) circle (2pt); \node[above,font=\tiny] at (15,4.15) {15};
+\draw[thick] (16,0) -- (16,2); \fill (16,0) circle (2pt) (16,2) circle (2pt); \node[above,font=\tiny] at (16,4.15) {16};
+\draw[thick] (17,2) -- (17,3); \fill (17,2) circle (2pt) (17,3) circle (2pt); \node[above,font=\tiny] at (17,4.15) {17};
+\draw[thick] (18,1) -- (18,2); \fill (18,1) circle (2pt) (18,2) circle (2pt); \node[above,font=\tiny] at (18,4.15) {18};
+\draw[thick] (19,2) -- (19,3); \fill (19,2) circle (2pt) (19,3) circle (2pt); \node[above,font=\tiny] at (19,4.15) {19};
+\draw[thick] (20,0) -- (20,3); \fill (20,0) circle (2pt) (20,3) circle (2pt); \node[above,font=\tiny] at (20,4.15) {20};
+\draw[thick] (21,1) -- (21,3); \fill (21,1) circle (2pt) (21,3) circle (2pt); \node[above,font=\tiny] at (21,4.15) {21};
+\end{tikzpicture}
+\caption{The order of the 21 collisions. Each horizontal line is a disc and each vertical link is a collision. The spacing is even and does not show the times.}
+\label{ladder}
+\end{figure}
+
+Disc D takes part in 15 of the 21 collisions, and 13 of those are with B or E. Nine of the ten pairs meet at least once. Only A and C never do. Seven of the collisions happen within one thousandth of a time unit of time~0, while the first and the last are more than a hundred time units apart.
+
+\FloatBarrier
+\section{Proof}
+
+A motion in the plane is also a motion in $\mathbb R^d$ for every $d\ge2$, with the other coordinates zero, so it is enough to count the collisions of the two starts.
+
+For two discs $i$ and $j$ put $r=x_j-x_i$ and $w=v_j-v_i$, and let
+\[
+a=|w|^2,\qquad b=r\cdot w,\qquad g=|r|^2-1 .
+\]
+While both move freely, the squared distance of their centres after time $t$, minus one, is $at^2+2bt+g$. Suppose $g>0$. If $b>0$ the two discs are moving apart. If $b<0$ and $b^2-ag<0$ they pass without touching. If $b<0$ and $b^2-ag>0$ they first touch at time
+\[
+t=\frac{g}{-b+\sqrt{b^2-ag}}>0 .
+\]
+At a collision $|r|=1$, and with $p=w\cdot r<0$ the velocities change by $v_i\mapsto v_i+p\,r$ and $v_j\mapsto v_j-p\,r$. Right after that the two discs move apart, so they cannot meet again until one of them has met a third disc.
+
+The program \texttt{verify\_exact.py} follows this rule with intervals in place of numbers. Each quantity is stored as two whole numbers of units $10^{-60}$ between which the true value lies. Sums are exact, and products, quotients and square roots are rounded outwards. The start is a list of finite decimals, so it is stored without error. The program first checks that no two discs touch or overlap at time 0, so that $g>0$ for every pair. Then it repeats three steps.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item For every pair other than the one that has just collided, it decides which of the three cases above holds, and in the third case encloses the time of contact.
+\item It checks that one contact time lies strictly before all the others.
+\item It moves all discs to that time, checks that $p<0$, and changes the two velocities.
+\end{enumerate}
+If the intervals do not settle a comparison, the program stops with an error. It ends when no pair can meet any more.
+
+The three cases assume that $g>0$, and this holds at every step. The chosen contact comes strictly before all the others, so every other pair is still apart at that moment and has $g>0$ at the next step. The pair that has just collided moves apart, so it has $g>0$ when it is next examined. By induction, each completed step encloses the true motion and finds its next collision, and at the end there are no others. Reversing all the velocities of the start gives the collisions before time~0.
+
+For both starts every comparison is settled. For Table~\ref{start} the program finds 6 collisions forwards and 15 backwards, and then no pair can meet. For Table~\ref{start20} it finds 10 and 10. Because every comparison is strict, neither motion has a grazing contact or two collisions at the same moment, so both count towards $\Max(5,d)$. This proves Theorem~\ref{main}. \qed
+
+\medskip
+\noindent\textbf{A second check.} The program \texttt{verify\_arb.py} does the same check in a different way. It takes its error bounds from the library FLINT/Arb \cite{arb}. It uses discs of radius 1, and it measures time from the start and not from the last collision. It gives the same lists of collisions. Both programs run in well under a second. A third file, \texttt{test\_checkers.py}, tests the arithmetic against exact fractions and tries starts that must be refused. The two checking programs are separate but not independent, because the same AI model wrote both (see the last section). Since then Daniel Duncan, the author of \cite{duncan}, has run the start in Table~\ref{start} through another checking program and reports the same 21 collisions in the same order (personal communication, December 2026). The start in Table~\ref{start20} has not been checked by anyone else.
+
+\medskip
+\noindent\textbf{How much room there is.} All the comparisons are strict and there are finitely many of them, so every start close enough to these has the same collisions. For example, \texttt{verify\_exact.py} also succeeds when every number in Table~\ref{start} is replaced by an interval that reaches $10^{-26}$ to either side. In practice there is more room, but not much. In a test all 20 numbers were changed at random, 1000 times for each size of change. Changes of up to $10^{-10}$ always kept the 21 collisions, changes of up to $10^{-9}$ kept them 515 times, and changes of up to $10^{-7}$ did not keep them in any of the 1000 tries. The positions of B, C and E need all six decimals. Some other numbers, such as those of disc A, could be shorter. Ordinary double precision is enough to reproduce the motion.
+
+\section{How it was found}
+
+The starts were found by a random search on a computer, not by a construction. A start is a list of 20 numbers. The search changes one disc or all of them at random, by steps whose sizes range over many powers of ten, and runs the motion both ways. It scores a start by its number of collisions, plus an amount below one that grows as the nearest miss at either end of the motion gets closer to a hit. Better starts are kept, and worse ones are sometimes kept too, as in simulated annealing with a population of 24. Two further steps are part of the search.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item The start is moved in time. Any moment of a motion can serve as time~0, and a small change made in the middle of the motion usually disturbs it less than the same change made at one end.
+\item A gain counts only if copies of the start that have been turned, shifted and given a common extra velocity have the same number of collisions. This removes counts that come from rounding.
+\end{itemize}
+The program starts afresh several times in each run. For five discs the first two runs took 45 minutes each by the clock, on one processor core each, with different random seeds. One reached 21 after about two minutes and the other reached 20 after about two and a half, both in their first round. The later fresh rounds ended at 17 to 21, and one of them, in the run that had found 21, reached 21 again. An earlier run of 15 minutes had stopped at 19. A variant of the program, started from these finds, ran for a further 20 minutes and found nothing above 21. \par Five more runs followed, each with a new seed. Two were stopped after half an hour and had reached 20. Three ran for 110 minutes each, with longer rounds, and of these two reached 21 and one reached 20. No run found 22. Each of the three runs that reached 21 saved its first start with that count. Apart from the names of the discs and the direction of time, the order of the collisions is the same in all three.
+
+The start in Table~\ref{start} comes from the first 21 that was found. That start was moved towards the middle of the region of starts with 21 collisions. After that, copies of it were turned, shifted, sped up or slowed down as a whole, given other common velocities and rounded to six decimals, until one of them still had 21. That copy, seen from disc D, is Table~\ref{start}. The rounding changed the order of the seventh, eighth and ninth collision: the search had found BD, DE, BD, and Table~\ref{start} has DE, BD, DE. Both orders give 21.
+
+The same search has not beaten the published counts for four or six discs. For four it reaches 10 within seconds, and a run of 25 minutes found nothing better. For six a run of 23 minutes reached 33, the same count as Duncan's but with a different order of collisions. After rounding, that start needs only four decimals, and it is included in \texttt{shots.json}. A second run, which added a sixth disc to the five-disc starts, also reached 33, in yet another order.
+
+This is all evidence from searching. It says nothing about what is impossible, and I make no claim that 21 is the maximum for five discs.
+
+\section*{Data and programs}
+\begin{sloppypar}
+The files are at \url{https://github.com/AcuitySync-Ben/five-discs}. Questions and corrections are welcome there, and opening an issue is the way to reach me. The proof uses \texttt{shots.json} and \texttt{verify\_exact.py}, which needs only Python~3 and is run with \texttt{python3 verify\_exact.py shots.json}. With \texttt{-{}-times} it also prints Table~\ref{events}, and with \texttt{-{}-only twenty-one -{}-box 26} it proves the wider claim at the end of Section~3. The second check uses \texttt{verify\_arb.py}, which is run in the same way and needs the package \texttt{python-flint}. The file \texttt{test\_checkers.py} tests both programs. The search programs \texttt{hunt.cpp}, \texttt{sim.h}, \texttt{local.cpp}, \texttt{polish.cpp} and \texttt{few.cpp} are included too, but the proof does not depend on them.
+\end{sloppypar}
+
+\section*{How this note was made}
+I asked Claude, an AI model made by Anthropic, for a new browser game about an unsolved problem. Claude proposed this question and wrote the game, in which polite penguins on frictionless ice bump into each other and say sorry. A search made for the game found a motion of five discs with 19 collisions, one more than the 18 of the preprint. I asked whether this could become a paper. Claude then ran longer searches and found the 20 and the 21. Claude also wrote the search programs, the checking programs and the proof, looked for earlier work, and wrote this text.
+
+On 29 December 2026 Claude ran both checking programs and \texttt{test\_checkers.py} on my own computer (Windows~11, Python 3.13.17, \texttt{python-flint} 0.9.0). Both programs gave the counts stated here, and all the tests passed.
+
+I have read this note, and I am responsible for what it says.
+
+I thank Daniel Duncan for publishing exact starting data and a program that checks them, so that others can verify the published counts, and for checking the start with 21 collisions.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bfk} D. Burago, S. Ferleger and A. Kononenko, Uniform estimates on the number of collisions in semi-dispersing billiards, \emph{Annals of Mathematics} 147 (1998), 695--708. \href{https://doi.org/10.2307/120962}{doi:10.2307/120962}
+\bibitem{buragoivanov} D. Burago and S. Ivanov, Examples of exponentially many collisions in a hard ball system, \emph{Ergodic Theory and Dynamical Systems} 41 (2021), 2754--2769. \href{https://doi.org/10.1017/etds.2020.54}{doi:10.1017/etds.2020.54}
+\bibitem{burdzy} K. Burdzy, An improved upper bound on the number of billiard ball collisions, preprint, 2021. \href{https://arxiv.org/abs/2107.10362}{arXiv:2107.10362}
+\bibitem{burdzyduarte} K. Burdzy and M. Duarte, A lower bound for the number of elastic collisions, \emph{Communications in Mathematical Physics} 372 (2019), 679--711. \href{https://doi.org/10.1007/s00220-019-03399-3}{doi:10.1007/s00220-019-03399-3}
+\bibitem{duncan} D. Duncan, Hard-ball collisions beyond a single packing, preprint, Zenodo, November 2026. \href{https://doi.org/10.5281/zenodo.24597215}{doi:10.5281/zenodo.24597215}
+\bibitem{arb} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Transactions on Computers} 66 (2017), 1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}
+\bibitem{murphycohen} T. J. Murphy and E. G. D. Cohen, Maximum number of collisions among identical hard spheres, \emph{Journal of Statistical Physics} 71 (1993), 1063--1080. \href{https://doi.org/10.1007/BF01049961}{doi:10.1007/BF01049961}
+\bibitem{qiu} H. Qiu, Example of exponentially many collisions of identical hard disks in the plane, preprint, October 2026. \href{https://arxiv.org/abs/2610.14282v2}{arXiv:2610.14282v2}
+\bibitem{shelley} A. Shelley, The number of hard ball collisions in fixed and growing dimension, preprint, December 2026. \href{https://hexagonmath.org/2612.01653v1}{hexagon:2612.01653v1}
+\bibitem{vaserstein} L. N. Vaserstein, On systems of particles with finite-range and/or repulsive interactions, \emph{Communications in Mathematical Physics} 69 (1979), 31--56. \href{https://doi.org/10.1007/BF01941323}{doi:10.1007/BF01941323}
+\end{thebibliography}
+\end{document}
