@@ -1,0 +1,40 @@
+Written 2026-12-30 04:13 UTC. Correction made at once: at that time the first run in space (3 balls) had already started, but its output had not been looked at.
+The 7-disc run had not started. The odds in space for 3 and 4 balls were partly known from the separate recount, so the second half of prediction 4 is not a real prediction.
+Seen so far (flat, share 0.1, n = 3..6): up to k = n(n-1)/2 bumps the discs line up (flatness lowest and few different pairs exactly there);
+beyond that they sit in a tight cluster and the same pairs bump again and again; number of different pairs goes to about 2n-3.
+Predictions:
+ 1. 7 flat discs: log10 P(>=21) = -14.1 +- 0.4 (from 1.58, 3.65, 6.50, 9.97 by their second differences).
+ 2. 7 flat discs: flatness lowest and pairs at a dip at k = 21.
+ 3. 7 flat discs: beyond 21 the price per bump levels off, at about 1.2 to 1.4 powers of ten; pairs head for 11 = 2*7-3 in the far tail.
+ 4. In space: same dip at n(n-1)/2 (3, 6, 10, 15); the price up to there is higher than in the plane, since lining up costs two directions.
+ 5. In space: pairs in the far tail head for 3n-6 (6 for four, 9 for five, 12 for six) if the far tail is a rigid cluster.
+
+Outcome (05:25 UTC, one 7-disc run of 80,000 throws): 1 held (-13.78). 2 held (flatness 0.35 at 21 against 0.42 on both sides; 8.85 pairs, a dip).
+3 held for the price (1.15 to 1.56 per bump), but not shown for the pairs (10.2 at 35 bumps). 4 held only weakly (pairs dip at 12, not 10, for five in space; no clear flatness dip).
+5 failed for five in space (about 7 pairs at 18 bumps, not 9): the balls in space move almost in one plane.
+
+Second set, written 2026-12-30 05:19 UTC, before any run with 8 flat discs:
+ 6. 8 flat discs: log10 P(>=28) = -18.4 +- 0.6 (0.655 per pair).
+ 7. 8 flat discs: price per bump in the ten bumps after 28 is 1.1 +- 0.12 powers of ten (about 9/n).
+
+Outcome of the second set (09:06 UTC, one run of 150,000 throws with 8 discs, finished):
+ 6 held: log10 P(>=28) = -17.94 (forecast -18.4 +- 0.6).
+ 7 missed narrowly: from 28 to 38 bumps the odds fall from -17.94 to -27.66, so 0.97 powers of ten per bump (forecast 0.98 to 1.22). The price falls a little faster than 9/n.
+Forecast 3 again with all 7-disc runs together: 1.26 per bump on average from 21 to 31 (single steps 1.11 to 1.45). It climbs from about 37 bumps on.
+
+Third set, written 2026-12-30 10:13 UTC, before our own runs in four dimensions. Seen before: six short runs by the check of the write-up, five balls, share 0.01, only up to 13 bumps
+(-11.67, -13.90, -15.90, -18.06 at 10, 11, 12, 13), and two for four balls (price 2.77 past 6). So only the part from 14 bumps on is a real prediction.
+ 8. Five balls in four dimensions, share 0.01: the average price from 10 to 16 bumps is 1.9 +- 0.15 powers of ten (table 1.82, space 1.84), so again about the same.
+ 9. The same run: from 17 bumps on the price is higher than in space (bump 17: at least 3.3 powers of ten), if the run gets that far.
+10. Six balls in four dimensions, share 0.01: the average price from 15 to 20 bumps is 1.55 +- 0.15 (table 1.53, space 1.60 over the same bumps).
+
+Outcome of the third set (11:43 UTC; five balls: runs of 400,000 and 200,000 throws, six balls: one run of 250,000, four balls: one run of 200,000):
+ 8 held: from 10 to 16 bumps 1.97 powers of ten per bump with both runs together (1.96 and 2.01 apart; forecast 1.75 to 2.05). It is higher than on the table (1.82) and in space (1.84).
+   The value at 16 bumps goes back to only 9 first throws (7 and 2), so it may be too low. From 10 to 14 bumps (89 first throws): 2.17, table 1.98, space 2.02.
+ 9 held: bump 17 costs 3.9 and 4.2 powers of ten in the two runs (forecast at least 3.3; table 2.5, space 3.3), but from only 4 first throws.
+10 held: from 15 to 20 bumps 1.62 powers of ten per bump (forecast 1.40 to 1.70; table 1.53, space 1.60).
+Also seen: four balls from 6 to 9 bumps 2.66 (table 2.47, space 2.56). So the price creeps up a little with every added dimension.
+
+Correction (11:50 UTC): forecasts 4 and 5 were also made for six balls in space, and the first outcome note left that out. Both failed there too: the number of different pairs is lowest at 21 or 22 bumps, not 15,
+and the longest chains used 8 to 10 pairs in one run and 8 to 9 in the other, not twelve (saved throws in data/throws.tar.gz).
+Forecast 7: 0.972 powers of ten per bump, that is 9.4 times, against a forecast of at least 9.5 times. It missed narrowly.

@@ -1,0 +1,39 @@
+SPLIT n=5 d=2 gap=0 NP=750000 M=20 seed=501 pilot
+  k>=1 log10P=-0.0152 surv=724225 families=724225 Kdiffers_longdouble=0 t=2s
+  k>=2 log10P=-0.0860 surv=637177 families=616680 Kdiffers_longdouble=0 t=6s
+  k>=3 log10P=-0.2572 surv=505603 families=438203 Kdiffers_longdouble=0 t=19s
+  k>=4 log10P=-0.5673 surv=367281 families=271179 Kdiffers_longdouble=0 t=33s
+  k>=5 log10P=-1.0447 surv=249860 families=160583 Kdiffers_longdouble=0 t=48s
+  k>=6 log10P=-1.7168 surv=531918 families=103572 Kdiffers_longdouble=0 t=80s
+  k>=7 log10P=-2.5948 surv=331023 families=67046 Kdiffers_longdouble=0 t=113s
+  k>=8 log10P=-3.6829 surv=680328 families=40962 Kdiffers_longdouble=0 t=166s
+  k>=9 log10P=-4.9783 surv=574338 families=23908 Kdiffers_longdouble=0 t=224s
+  k>=10 log10P=-6.5250 surv=560351 families=11979 Kdiffers_longdouble=0 t=288s
+  k>=11 log10P=-8.7123 surv=419790 families=3792 Kdiffers_longdouble=0 t=356s
+  k>=12 log10P=-10.6665 surv=461908 families=1268 Kdiffers_longdouble=0 t=431s
+  k>=13 log10P=-12.6315 surv=372535 families=449 Kdiffers_longdouble=0 t=517s
+  k>=14 log10P=-14.4974 surv=416558 families=144 Kdiffers_longdouble=0 t=597s
+  k>=15 log10P=-16.0586 surv=714647 families=50 Kdiffers_longdouble=0 t=675s
+  k>=16 log10P=-17.3256 surv=654852 families=15 Kdiffers_longdouble=0 t=752s
+  k>=17 log10P=-19.4629 surv=607052 families=8 Kdiffers_longdouble=0 t=849s
+  k>=18 log10P=-22.0130 surv=245309 families=1 Kdiffers_longdouble=0 t=922s
+  nlevels=43; acceptance by decade of step: shift 0.543 | 0.14 0.34 0.59 0.81 0.95 0.99 1.00 1.00 | 0.11 0.29 0.52 0.74 0.91 0.98 1.00 1.00 |
+SPLIT n=5 d=2 gap=0 NP=1500000 M=20 seed=50100 fixed
+  k>=1 log10P=-0.0153 surv=1448009 families=1448009 Kdiffers_longdouble=0 t=3s
+  k>=2 log10P=-0.0858 surv=1275265 families=1233853 Kdiffers_longdouble=0 t=12s
+  k>=3 log10P=-0.2568 surv=1011749 families=876917 Kdiffers_longdouble=0 t=40s
+  k>=4 log10P=-0.5667 surv=734918 families=543275 Kdiffers_longdouble=0 t=71s
+  k>=5 log10P=-1.0454 surv=498210 families=320790 Kdiffers_longdouble=0 t=102s
+  k>=6 log10P=-1.7169 surv=1064559 families=207310 Kdiffers_longdouble=0 t=169s
+  k>=7 log10P=-2.5957 surv=660690 families=133573 Kdiffers_longdouble=0 t=241s
+  k>=8 log10P=-3.6808 surv=1360363 families=81436 Kdiffers_longdouble=0 t=354s
+  k>=9 log10P=-4.9698 surv=1147014 families=47551 Kdiffers_longdouble=0 t=473s
+  k>=10 log10P=-6.5115 surv=1120871 families=23325 Kdiffers_longdouble=0 t=599s
+  k>=11 log10P=-8.7001 surv=842473 families=7611 Kdiffers_longdouble=0 t=732s
+  k>=12 log10P=-10.6453 surv=918931 families=2519 Kdiffers_longdouble=0 t=874s
+  k>=13 log10P=-12.4783 surv=761127 families=870 Kdiffers_longdouble=0 t=1029s
+  k>=14 log10P=-14.2131 surv=914334 families=287 Kdiffers_longdouble=0 t=1194s
+  k>=15 log10P=-15.6533 surv=1439792 families=93 Kdiffers_longdouble=0 t=1363s
+  k>=16 log10P=-16.8982 surv=1362924 families=40 Kdiffers_longdouble=0 t=1522s
+  k>=17 log10P=-19.4297 surv=1336864 families=17 Kdiffers_longdouble=0 t=1729s
+  k>=18 log10P=-22.4749 surv=657656 families=5 Kdiffers_longdouble=0 t=1870s

@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,pgfplots,placeins}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={How rare is a long chain of collisions?},pdfauthor={Ben Marsh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\definecolor{c3}{HTML}{B4C6E4}\definecolor{c4}{HTML}{8FB0DC}\definecolor{c5}{HTML}{6796D2}\definecolor{c6}{HTML}{3F7BC4}\definecolor{c7}{HTML}{2660A6}\definecolor{c8}{HTML}{174681}\definecolor{c9}{HTML}{0B2A52}
+\definecolor{cspace}{HTML}{C2571A}\definecolor{cfour}{HTML}{4B8B3B}
+\raggedbottom
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}
+\title{How rare is a long chain of collisions?\\[4pt]\large Measurements for three to nine equal hard balls}
+\author{Ben Marsh\thanks{CONTACT}}
+\date{DATE}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Place a few equal hard balls at random in empty space, give them random velocities, and count all their collisions, both after this moment and before it. The count is always finite. Some special starts give long chains of collisions, but how likely is a long chain? I measure this by computer for three to nine discs in the plane, and for smaller groups in three and four dimensions, down to probabilities of about $10^{-DEEP}$. Let $L=n(n-1)/2$, which is the count for $n$ balls on a line. For three to seven discs, each further collision up to $L$ is harder to get than the one before. For small groups the step past $L$ is then suddenly much harder. Of the throws of five discs with at least nine collisions, one in <<x(5,2,9,10)>> has a tenth, but of those with at least ten, only one in <<x5(5,2,10,11)>> has an eleventh. This jump fades as the group grows. It is small for six discs, and for seven and more I see none. Past $L$ the difficulty falls slowly. Averaged over the first three collisions there, each one makes the chain about <<x(4,2,6,9)>> times rarer for four discs, <<x(5,2,10,13)>> times for five and <<x(8,2,28,31)>> times for eight. For four and five balls these factors grow by less than a factor of two in three and four dimensions, or when the balls start further apart than in the standard case. A short argument, based on a lemma of Duncan, shows that a row of balls in which each one only ever meets its neighbours has at most $L$ collisions in any dimension. That is one reason why $L$ is a special number, but it explains only a small part of the jump. For several of the runs a forecast was written down beforehand. The forecasts are listed with their outcomes, including those that failed.
+\end{abstract}
+
+\section{The question}
+
+Take $n$ equal hard balls in $\mathbb R^d$ with no walls and no other forces. They fly in straight lines, and when two of them meet they exchange the parts of their velocities along the line between their centres. Count every collision over all time, forwards and backwards. I call all the collisions of one motion together a \emph{chain}, and the chain is long if there are many of them. The count is always finite \cite{vaserstein}, and there is a bound that depends only on $n$ \cite{bfk}. For three balls in the plane or in space the largest count is four \cite{murphycohen}. For more balls the largest count is not known, and explicit starts keep pushing it up: published examples for four to nine discs have 10, 18, 33, 51, 79 and 108 collisions \cite{duncan}, and I have given a start for five discs with 21 \cite{five}. For large $n$ there are starts whose count grows exponentially \cite{buragoivanov,qiu}.
+
+All these examples are single, carefully tuned starts. They show what is possible and not how often it happens.
+
+In this note I place $n$ balls at random, give them random velocities, and ask for
+\[
+P(\ge k)=\text{the probability that a throw has at least $k$ collisions in all time.}
+\]
+Two more words are useful. On a line, equal balls that meet just swap their velocities, as if they had passed through each other. So each two of them ``pass'' exactly once if all velocities differ, and the count is always
+\[
+L=\frac{n(n-1)}2 .
+\]
+I call $L$ the \emph{line number}. It is 3, 6, 10, 15, 21, 28 and 36 for three to nine balls. In the plane and in higher dimensions more than $L$ collisions are possible for every $n\ge3$ \cite{burdzyduarte}. And I call
+\[
+c_k=\log_{10}\frac{P(\ge k-1)}{P(\ge k)}
+\]
+the \emph{cost} of collision $k$. A cost of 2 means that of the throws with at least $k-1$ collisions only one in a hundred has a $k$-th. A cost of 2.3 means one in 200, and a cost of 2.7 one in 500. The tables give probabilities in the same way, as $-\log_{10}P(\ge k)$. A value of 6.5 there means one throw in $10^{6.5}$, which is about three million. So larger numbers mean rarer chains.
+
+The findings are these.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item For three to seven discs in the plane the cost rises with every collision up to $L$. For three to five discs it then jumps: the rise at collision $L+1$ is much larger than the rises before it. For six discs this extra rise is small. For seven discs I see none, and for eight the cost falls there.
+\item Past $L$ the cost falls or stays level, over three collisions for four discs, over six for five discs and over at least six for six to eight discs. For four and five discs it then rises sharply, although the data are thin there.
+\item This later cost gets smaller as $n$ grows. It grows a little with the dimension and when the balls start further apart.
+\end{enumerate}
+All of this is measured, not proved. The only thing proved is the theorem in the next section. Most of the work behind this note was done by Claude, an AI model, at my request. Where I write ``I'' in this note, also in the abstract, it often means Claude working for me. The last section says who did what.
+
+RELATED
+
+\section{Rows of neighbours}\label{chains}
+
+Why should a number that belongs to the line matter in the plane? Part of the answer is that a row of balls in which only neighbours meet cannot do better than $L$, however the row is bent. I leave out motions in which three balls touch at the same moment, and I do not count grazing contacts, in which two balls touch without changing their velocities.
+
+\begin{theorem}\label{chain}
+Let $n$ equal hard balls move in $\mathbb R^d$, $d\ge1$, without outside forces and so that no three of them ever touch at the same moment. Suppose the balls can be numbered so that every collision of the whole motion is between two balls with neighbouring numbers. Then there are at most $n(n-1)/2$ collisions.
+\end{theorem}
+
+The idea is to keep a score that can only go down. The score is never more than $n(n-1)/2$ and never less than zero. It does not rise while the balls fly freely, and every collision takes at least one away from it. So there can be at most $n(n-1)/2$ collisions.
+
+\begin{proof}
+Let $x_i$ and $v_i$ be the centre and the velocity of ball $i$. For $1\le i<n$ let $e_i$ be the unit vector from $x_i$ to $x_{i+1}$, and let $c_i=e_i\cdot(v_{i+1}-v_i)$, the rate at which the distance $|x_{i+1}-x_i|$ changes. Put $X_1=0$ and $X_{i+1}=X_i+c_i$, and let $I$ be the number of pairs $a<b$ with $X_a>X_b$. Only the differences of these numbers matter, so nothing changes if all of them are shifted by the same amount. This $I$ is the score, and $0\le I\le n(n-1)/2$ at every moment.
+
+If one $c_j$ gets larger and the others stay, then $X_{j+1},\dots,X_n$ all rise by the same amount, and $I$ cannot get larger. During free flight $x_{i+1}-x_i$ is a linear function of time and never zero, so its length is a convex function and $c_i$ never falls. Hence $I$ never rises during free flight.
+
+Now let balls $i$ and $i+1$ collide (if two pairs collide at the same moment, they have no ball in common, and the two steps can be taken one after the other). We have $c_i=-m<0$ just before. The collision changes $v_i$ to $v_i-m\,e_i$ and $v_{i+1}$ to $v_{i+1}+m\,e_i$. So $c_i$ becomes $m$, while $c_{i+1}$ changes by $-m\,e_i\cdot e_{i+1}\ge-m$ and $c_{i-1}$ by $-m\,e_{i-1}\cdot e_i\ge-m$. The other rates stay as they are. Compare this with a plain exchange of the two values $X_i>X_{i+1}$. The exchange lowers $I$ by exactly one, and it changes $c_i$ to $m$ and both neighbouring rates by exactly $-m$. The true rates after the collision are these or larger, so the true $I$ falls by at least one.
+
+So $I$ falls by at least one at every collision and never rises. This proves the theorem.
+\end{proof}
+
+This is a short consequence of a lemma of Duncan, who uses the comparison with an exchange for balls that touch in a row at one fixed packing \cite[Theorem~1 and Lemma~2]{duncan}. The lemma also says that extra rises of the rates do no harm. The only step added here is that free flight produces nothing but such rises. I have not found the version for moving balls stated elsewhere, but my search was limited.
+
+\begin{corollary}\label{ring}
+In a motion with more than $n(n-1)/2$ collisions, some ball meets at least three different balls, or some of the balls form a closed ring in which each one meets the next.
+\end{corollary}
+
+\begin{proof}
+Otherwise the graph that joins every two balls that ever meet has no closed ring and at most two edges at each ball. Such a graph consists of separate paths. Number the balls path by path and use the theorem.
+\end{proof}
+
+The bound is reached on the line. It is also reached near it: a motion on a line with different velocities and separate collision times keeps its $L$ collisions if the start is changed a little in any direction of $\mathbb R^d$, because each single collision and the final flying apart survive small changes. But for four and more balls most of the throws below that reach $L$ are not rows of this kind. So the theorem singles out $L$ and leaves the size of the step after it unexplained. Section~\ref{look} comes back to this.
+
+\section{What was measured}
+
+One \emph{throw} is a snapshot of the balls at one moment. It is drawn at random, and then the motion is followed from it in both directions, into the future and into the past. When I say that the balls start close together or far apart, I mean this snapshot. The $n$ centres are placed at random, uniformly, inside a large round region of radius $R$, on the condition that no two of the hard balls overlap. All velocity components are independent normal numbers. The hard balls have diameter 1. The radius is $R=\tfrac12(n/\varphi)^{1/d}$, so that the hard balls together fill a part $\varphi$ of the region, which I call the \emph{filled share}. The centres stay within $R-\tfrac12$ of its middle, so that no ball sticks out. Unless I say otherwise, $\varphi=0.1$ in the plane, $0.0316$ in three dimensions and $0.01$ in four. With these values $R=1.58\,n^{1/d}$ each time.
+
+The count does not change if the picture is shifted or turned, if a common velocity is added, if all velocities are multiplied by one number, or if time is reversed. So the unit of speed does not matter, and only the direction of the relative velocities does. The filled share $\varphi$ does matter. The way of throwing is a convention, and the probabilities up to $L$ depend on it a good deal. The costs past $L$ depend on it much less (Section~\ref{dilute}).
+
+\section{How it was measured}
+
+Counting random throws directly works down to about $10^{-8}$. For the rest I used a standard method for rare events, known as splitting, subset simulation or sequential Monte Carlo \cite{SPLITREFS}. CLIMBTEXT
+
+\medskip
+\noindent\textbf{Errors.} ERRORTEXT
+
+\medskip
+\noindent\textbf{Checks.} (1) Direct counting. Table~\ref{direct} compares the climbing program with plain counting of random throws. Wherever more than 1\,000 throws were seen, the two agree to within <<direct_gap()>> powers of ten, and plain counting shows the jump after $L$ for three and four discs, too. OFFTEXT SECONDTEXT
+
+AGREETEXT
+
+\begin{table}[tbp]
+\centering\small
+\input{tab_direct}
+\caption{Direct counting against climbing. ``Seen'' is the number of throws with at least $k$ collisions. The last two columns give $-\log_{10}P(\ge k)$ with one standard error. An error below one unit of the last digit is given as one unit. Values without an error come from fewer than three runs.}
+\label{direct}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\input{tab_three}
+\caption{$-\log_{10}P(\ge k)$ by the main runs, by runs without moves along relatives, and by the second program. The last column counts the different first throws behind each value in the row and gives the smallest of these counts. Values without an error come from fewer than three runs.}
+\label{three}
+\end{table}
+
+\section{Results}
+
+\subsection{Discs in the plane}
+Figure~\ref{odds} shows the probabilities, Figure~\ref{cost} the costs and Table~\ref{main} the numbers around $L$. Table~\ref{all} on the last page lists all measured values.
+
+\begin{figure}[tbp]
+\centering
+\input{fig_odds}
+\caption{Probability of at least $k$ collisions for $n$ discs in the plane, $\varphi=0.1$. The rings mark the line number $L=n(n-1)/2$. A value of $-5$ means one throw in 100\,000.}
+\label{odds}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{fig_cost}
+\caption{The cost of each collision for $n$ discs in the plane, lined up at the line number. The first point to the right of the dashed line is collision $L+1$. The curves for six and more discs begin further to the left. The last points of the curves for five to nine discs rest on fewer than 300 first throws and can be wrong by a few tenths. They are printed in italics in Table~\ref{all}.}
+\label{cost}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\input{tab_main}
+\caption{The costs around the line number, in powers of ten. $c_L$ and $c_{L+1}$ are the costs of the collisions number $L$ and $L+1$. The next two columns give the mean cost over the first three and the first six collisions past $L$, as far as the data allow. The last column gives the mean over three as a plain factor. For three balls it gives the factor for collision four, which is the only one past $L$. An error below one unit of the last digit is given as one unit. Rows with fewer than three runs have no errors.}
+\label{main}
+\end{table}
+
+PLANETEXT
+
+\subsection{Three and four dimensions}
+Figure~\ref{dim} compares five balls in two, three and four dimensions.
+
+\begin{figure}[tbp]
+\centering
+\input{fig_dim}
+\caption{The cost of each collision for five balls in two, three and four dimensions. The dashed line marks $L=10$.}
+\label{dim}
+\end{figure}
+
+DIMTEXT
+
+\subsection{Starting further apart}\label{dilute}
+
+DILUTETEXT
+
+\subsection{What the throws look like}\label{look}
+
+LOOKTEXT
+
+\section{Forecasts}
+
+FORECASTTEXT
+
+\section{What is open}
+
+OPENTEXT
+
+\section*{Data and programs}
+DATATEXT
+
+\section*{How this note was made}
+MADETEXT
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+BIBTEXT
+\end{thebibliography}
+
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{3.1pt}\renewcommand{\arraystretch}{.88}
+\input{tab_all}
+\caption{All measured values of $-\log_{10}P(\ge k)$, with $\varphi=0.1$, $0.0316$ and $0.01$ in two, three and four dimensions. Values in italics rest on fewer than 300 different first throws and can be wrong by a few tenths. The bold value in each column is the one at $k=L$.}
+\label{all}
+\end{table}
+
+\end{document}

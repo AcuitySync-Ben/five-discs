@@ -1,0 +1,11 @@
+Fourth set of forecasts, written 2026-12-30 13:26 UTC, before the runs for the second paper started.
+Known at that time: all runs in rarity/data/odds. Not known: anything about nine discs, or about seven balls in space (never run).
+Rule used: go on with the differences of the values at the line number L = n(n-1)/2, and with the fall of the average price.
+11. Nine flat discs, share 0.1: log10 P(>=36) = -22.25 +- 0.5.
+12. Nine flat discs: average price from 36 to 46 collisions 0.79 +- 0.10 powers of ten per collision.
+13. Seven balls in space, share 0.0316: log10 P(>=21) = -19.9 +- 0.5.
+14. Seven balls in space: average price from 21 to 27 collisions 1.30 +- 0.12 powers of ten per collision.
+15. Nine flat discs and seven balls in space: no jump. The first collision past L costs at most 1.15 times (in powers of ten) what the last one before it costs.
+16. Direct counting (plain random throws, no climbing) agrees with the climbing program within the statistical error, and shows the jump for four discs: P(>=7 given >=6) near 1 in 450.
+Wed Dec 30 13:22:59 UTC 2026
+Correction (added later on the same day): the time in the first line is wrong. The file was saved at 13:22:59 UTC, before the runs were started. Nothing else was changed.

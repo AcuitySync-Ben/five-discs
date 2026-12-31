@@ -6,6 +6,8 @@ Before this, the published counts for five were 18 in the plane and 19 in space 
 
 The note is [five-discs.pdf](five-discs.pdf).
 
+A second note, with its programs and data, is in the folder [how-rare](how-rare): how likely is a long chain of collisions if the balls are thrown at random?
+
 ## Check the counts yourself
 
 ```

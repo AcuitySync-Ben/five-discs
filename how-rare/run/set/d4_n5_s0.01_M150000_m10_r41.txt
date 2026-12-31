@@ -1,0 +1,17 @@
+n=5 d=4 share=0.01 k=1 log10P=-0.2137 stage=1 roots=91698 kept=91698 spread=0.0033
+n=5 d=4 share=0.01 k=2 log10P=-0.6657 stage=3 roots=48703 kept=132447 spread=0.0049
+n=5 d=4 share=0.01 k=3 log10P=-1.3466 stage=5 roots=31123 kept=78190 spread=0.0067
+n=5 d=4 share=0.01 k=4 log10P=-2.2466 stage=8 roots=20630 kept=118035 spread=0.0086
+n=5 d=4 share=0.01 k=5 log10P=-3.3602 stage=11 roots=14101 kept=72169 spread=0.0109
+n=5 d=4 share=0.01 k=6 log10P=-4.6723 stage=15 roots=9950 kept=114231 spread=0.0134
+n=5 d=4 share=0.01 k=7 log10P=-6.1652 stage=19 roots=6957 kept=75347 spread=0.0166
+n=5 d=4 share=0.01 k=8 log10P=-7.8321 stage=24 roots=4726 kept=126148 spread=0.0211
+n=5 d=4 share=0.01 k=9 log10P=-9.6611 stage=29 roots=2998 kept=86876 spread=0.0287
+n=5 d=4 share=0.01 k=10 log10P=-11.6478 stage=34 roots=1625 kept=60418 spread=0.0462
+n=5 d=4 share=0.01 k=11 log10P=-13.8148 stage=40 roots=659 kept=99707 spread=0.1204
+n=5 d=4 share=0.01 k=12 log10P=-15.6503 stage=45 roots=241 kept=85588 spread=0.3039
+n=5 d=4 share=0.01 k=13 log10P=-18.0995 stage=52 roots=78 kept=130163 spread=0.3598
+n=5 d=4 share=0.01 k=14 log10P=-21.0843 stage=60 roots=24 kept=94805 spread=0.5852
+n=5 d=4 share=0.01 k=15 log10P=-23.3215 stage=66 roots=5 kept=84843 spread=0.9964
+n=5 d=4 share=0.01 k=16 log10P=-25.5989 stage=72 roots=2 kept=77338 spread=0.9995
+end

@@ -1,0 +1,32 @@
+n=6 d=2 share=0.1 k=1 log10P=-0.0044 stage=1 roots=395948 kept=395948 t=1
+n=6 d=2 share=0.1 k=2 log10P=-0.0300 stage=2 roots=373490 kept=377108 t=8
+n=6 d=2 share=0.1 k=3 log10P=-0.1046 stage=3 roots=317820 kept=336845 t=14
+n=6 d=2 share=0.1 k=4 log10P=-0.2565 stage=4 roots=239446 kept=281992 t=20
+n=6 d=2 share=0.1 k=5 log10P=-0.5087 stage=5 roots=166190 kept=223769 t=28
+n=6 d=2 share=0.1 k=6 log10P=-0.8746 stage=6 roots=114067 kept=172256 t=37
+n=6 d=2 share=0.1 k=7 log10P=-1.3668 stage=8 roots=84911 kept=321962 t=62
+n=6 d=2 share=0.1 k=8 log10P=-1.9957 stage=10 roots=63664 kept=235003 t=92
+n=6 d=2 share=0.1 k=9 log10P=-2.7590 stage=12 roots=46994 kept=172491 t=128
+n=6 d=2 share=0.1 k=10 log10P=-3.6537 stage=15 roots=35610 kept=318547 t=199
+n=6 d=2 share=0.1 k=11 log10P=-4.6782 stage=18 roots=26920 kept=236297 t=285
+n=6 d=2 share=0.1 k=12 log10P=-5.8209 stage=21 roots=19919 kept=179975 t=366
+n=6 d=2 share=0.1 k=13 log10P=-7.0807 stage=25 roots=14474 kept=343629 t=491
+n=6 d=2 share=0.1 k=14 log10P=-8.4571 stage=29 roots=10298 kept=262748 t=627
+n=6 d=2 share=0.1 k=15 log10P=-9.9910 stage=33 roots=6946 kept=182806 t=769
+n=6 d=2 share=0.1 k=16 log10P=-11.7530 stage=38 roots=4368 kept=270259 t=980
+n=6 d=2 share=0.1 k=17 log10P=-13.3385 stage=42 roots=2507 kept=162332 t=1166
+n=6 d=2 share=0.1 k=18 log10P=-14.8589 stage=46 roots=1409 kept=188557 t=1368
+n=6 d=2 share=0.1 k=19 log10P=-16.3030 stage=50 roots=782 kept=224814 t=1580
+n=6 d=2 share=0.1 k=20 log10P=-17.6061 stage=54 roots=443 kept=311033 t=1810
+n=6 d=2 share=0.1 k=21 log10P=-18.9578 stage=58 roots=243 kept=278073 t=2052
+n=6 d=2 share=0.1 k=22 log10P=-20.4552 stage=62 roots=131 kept=198813 t=2299
+n=6 d=2 share=0.1 k=23 log10P=-21.7851 stage=66 roots=77 kept=292424 t=2550
+n=6 d=2 share=0.1 k=24 log10P=-23.1945 stage=70 roots=42 kept=243454 t=2820
+n=6 d=2 share=0.1 k=25 log10P=-25.0605 stage=75 roots=27 kept=212750 t=3169
+n=6 d=2 share=0.1 k=26 log10P=-26.9595 stage=80 roots=16 kept=197163 t=3539
+n=6 d=2 share=0.1 k=27 log10P=-29.1686 stage=86 roots=10 kept=241357 t=4009
+n=6 d=2 share=0.1 k=28 log10P=-31.7257 stage=93 roots=8 kept=270758 t=4584
+n=6 d=2 share=0.1 k=29 log10P=-34.3814 stage=100 roots=5 kept=215758 t=5231
+n=6 d=2 share=0.1 k=30 log10P=-37.3968 stage=108 roots=4 kept=235628 t=6038
+best n=6 d=2 k=32 | -0.5679761442164265 0.045200470266169697 -1.2230964216515785 0.88694203655097925 1.8633752113917952 1.0007720413116237 1.8453361641097981 0.0058705759831834316 -0.61617472681695606 1.394031815524045 -1.4551948583164196 -0.079875565678078478 -1.5500567844309494 1.79791358795795 -1.4684033506472243 0.056683319106196138 0.33853244403470423 0.82473223795004535 -0.11957517147784397 0.79582441734099518 0.15840240960917817 2.0377387597005372 -1.2400691927720084 -0.27923446593389178
+end n=6 d=2 share=0.1 L=30.597913 log10P=-40.182 t=6784

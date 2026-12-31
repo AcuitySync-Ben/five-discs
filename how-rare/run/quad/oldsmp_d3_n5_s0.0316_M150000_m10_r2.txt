@@ -1,0 +1,1 @@
+n=5 d=3 throws 1080, quad count = saved count 1080, same order in double and quad 1080, smallest relative margin 2.7e-06

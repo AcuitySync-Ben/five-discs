@@ -1,0 +1,47 @@
+SPLIT n=5 d=3 gap=0 NP=100000 M=20 seed=77 pilot
+  k>=1 log10P=-0.1011 surv=79230 families=79230 Kdiffers_longdouble=0 t=0s
+  k>=2 log10P=-0.3708 surv=53742 families=44264 Kdiffers_longdouble=0 t=1s
+  k>=3 log10P=-0.8310 surv=34657 families=23440 Kdiffers_longdouble=0 t=2s
+  k>=4 log10P=-1.4908 surv=72958 families=13901 Kdiffers_longdouble=0 t=6s
+  k>=5 log10P=-2.3538 surv=45695 families=8796 Kdiffers_longdouble=0 t=11s
+  k>=6 log10P=-3.4273 surv=93820 families=5350 Kdiffers_longdouble=0 t=18s
+  k>=7 log10P=-4.7025 surv=58964 families=3397 Kdiffers_longdouble=0 t=25s
+  k>=8 log10P=-6.1677 surv=42009 families=2063 Kdiffers_longdouble=0 t=33s
+  k>=9 log10P=-7.8058 surv=40272 families=1142 Kdiffers_longdouble=0 t=41s
+  k>=10 log10P=-9.6840 surv=36014 families=604 Kdiffers_longdouble=0 t=50s
+  k>=11 log10P=-11.8770 surv=76715 families=224 Kdiffers_longdouble=0 t=62s
+  k>=12 log10P=-13.8778 surv=99410 families=73 Kdiffers_longdouble=0 t=74s
+  k>=13 log10P=-16.2655 surv=46004 families=23 Kdiffers_longdouble=0 t=87s
+  k>=14 log10P=-18.4353 surv=80449 families=4 Kdiffers_longdouble=0 t=100s
+  EXTINCT at level 14.000000
+  nlevels=38; acceptance by decade of step: shift 0.432 | 0.16 0.41 0.66 0.84 0.95 0.99 1.00 1.00 | 0.11 0.32 0.57 0.77 0.91 0.98 1.00 1.00 |
+SPLIT n=5 d=3 gap=0 NP=200000 M=20 seed=7700 fixed
+  k>=1 log10P=-0.1012 surv=158414 families=158414 Kdiffers_longdouble=0 t=0s
+  k>=2 log10P=-0.3743 surv=106660 families=87952 Kdiffers_longdouble=0 t=1s
+  k>=3 log10P=-0.8358 surv=69108 families=46697 Kdiffers_longdouble=0 t=5s
+  k>=4 log10P=-1.4977 surv=146235 families=27768 Kdiffers_longdouble=0 t=12s
+  k>=5 log10P=-2.3662 surv=91094 families=17387 Kdiffers_longdouble=0 t=20s
+  k>=6 log10P=-3.4377 surv=187688 families=10743 Kdiffers_longdouble=0 t=34s
+  k>=7 log10P=-4.7051 surv=118540 families=6983 Kdiffers_longdouble=0 t=48s
+  k>=8 log10P=-6.1631 surv=84270 families=4189 Kdiffers_longdouble=0 t=63s
+  k>=9 log10P=-7.7851 surv=81304 families=2294 Kdiffers_longdouble=0 t=80s
+  k>=10 log10P=-9.6347 surv=70736 families=1085 Kdiffers_longdouble=0 t=98s
+  k>=11 log10P=-11.8309 surv=160777 families=434 Kdiffers_longdouble=0 t=124s
+  k>=12 log10P=-13.8563 surv=198063 families=138 Kdiffers_longdouble=0 t=153s
+  k>=13 log10P=-15.6885 surv=106987 families=50 Kdiffers_longdouble=0 t=183s
+  k>=14 log10P=-18.6940 surv=113628 families=12 Kdiffers_longdouble=0 t=210s
+SPLIT n=5 d=3 gap=0 NP=200000 M=20 seed=7701 fixed
+  k>=1 log10P=-0.1009 surv=158547 families=158547 Kdiffers_longdouble=0 t=0s
+  k>=2 log10P=-0.3735 surv=106770 families=88051 Kdiffers_longdouble=0 t=1s
+  k>=3 log10P=-0.8366 surv=68840 families=46727 Kdiffers_longdouble=0 t=5s
+  k>=4 log10P=-1.4982 surv=145835 families=28022 Kdiffers_longdouble=0 t=13s
+  k>=5 log10P=-2.3679 surv=91217 families=17588 Kdiffers_longdouble=0 t=21s
+  k>=6 log10P=-3.4424 surv=187726 families=10738 Kdiffers_longdouble=0 t=36s
+  k>=7 log10P=-4.7119 surv=118450 families=7002 Kdiffers_longdouble=0 t=50s
+  k>=8 log10P=-6.1785 surv=84810 families=4264 Kdiffers_longdouble=0 t=67s
+  k>=9 log10P=-7.8035 surv=82067 families=2335 Kdiffers_longdouble=0 t=85s
+  k>=10 log10P=-9.6509 surv=70690 families=1057 Kdiffers_longdouble=0 t=103s
+  k>=11 log10P=-11.8443 surv=160605 families=405 Kdiffers_longdouble=0 t=129s
+  k>=12 log10P=-13.8877 surv=197925 families=121 Kdiffers_longdouble=0 t=160s
+  k>=13 log10P=-15.8714 surv=111194 families=40 Kdiffers_longdouble=0 t=188s
+  k>=14 log10P=-17.3756 surv=110422 families=14 Kdiffers_longdouble=0 t=216s

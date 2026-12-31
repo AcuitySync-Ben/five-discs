@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,pgfplots,placeins}
+\pgfplotsset{compat=1.16}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={How rare is a long chain of collisions?},pdfauthor={Ben Marsh}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\definecolor{c3}{HTML}{B4C6E4}\definecolor{c4}{HTML}{8FB0DC}\definecolor{c5}{HTML}{6796D2}\definecolor{c6}{HTML}{3F7BC4}\definecolor{c7}{HTML}{2660A6}\definecolor{c8}{HTML}{174681}\definecolor{c9}{HTML}{0B2A52}
+\definecolor{cspace}{HTML}{C2571A}\definecolor{cfour}{HTML}{4B8B3B}
+\raggedbottom
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}
+\title{How rare is a long chain of collisions?\\[4pt]\large Measurements for three to nine equal hard balls}
+\author{Ben Marsh\thanks{Questions and corrections are welcome as an issue at \url{https://github.com/AcuitySync-Ben/five-discs/issues}.}}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Place a few equal hard balls at random in empty space, give them random velocities, and count all their collisions, both after this moment and before it. The count is always finite. Some special starts give long chains of collisions, but how likely is a long chain? I measure this by computer for three to nine discs in the plane, and for smaller groups in three and four dimensions, down to probabilities of about $10^{-27}$. Let $L=n(n-1)/2$, which is the count for $n$ balls on a line. For three to seven discs, each further collision up to $L$ is harder to get than the one before. For small groups the step past $L$ is then suddenly much harder. Of the throws of five discs with at least nine collisions, one in 35 has a tenth, but of those with at least ten, only one in 145 has an eleventh. This jump fades as the group grows. It is small for six discs, and for seven and more I see none. Past $L$ the difficulty falls slowly. Averaged over the first three collisions there, each one makes the chain about 300 times rarer for four discs, 100 times for five and 13 times for eight. For four and five balls these factors grow by less than a factor of two in three and four dimensions, or when the balls start further apart than in the standard case. A short argument, based on a lemma of Duncan, shows that a row of balls in which each one only ever meets its neighbours has at most $L$ collisions in any dimension. That is one reason why $L$ is a special number, but it explains only a small part of the jump. For several of the runs a forecast was written down beforehand. The forecasts are listed with their outcomes, including those that failed.
+\end{abstract}
+
+\section{The question}
+
+Take $n$ equal hard balls in $\mathbb R^d$ with no walls and no other forces. They fly in straight lines, and when two of them meet they exchange the parts of their velocities along the line between their centres. Count every collision over all time, forwards and backwards. I call all the collisions of one motion together a \emph{chain}, and the chain is long if there are many of them. The count is always finite \cite{vaserstein}, and there is a bound that depends only on $n$ \cite{bfk}. For three balls in the plane or in space the largest count is four \cite{murphycohen}. For more balls the largest count is not known, and explicit starts keep pushing it up: published examples for four to nine discs have 10, 18, 33, 51, 79 and 108 collisions \cite{duncan}, and I have given a start for five discs with 21 \cite{five}. For large $n$ there are starts whose count grows exponentially \cite{buragoivanov,qiu}.
+
+All these examples are single, carefully tuned starts. They show what is possible and not how often it happens.
+
+In this note I place $n$ balls at random, give them random velocities, and ask for
+\[
+P(\ge k)=\text{the probability that a throw has at least $k$ collisions in all time.}
+\]
+Two more words are useful. On a line, equal balls that meet just swap their velocities, as if they had passed through each other. So each two of them ``pass'' exactly once if all velocities differ, and the count is always
+\[
+L=\frac{n(n-1)}2 .
+\]
+I call $L$ the \emph{line number}. It is 3, 6, 10, 15, 21, 28 and 36 for three to nine balls. In the plane and in higher dimensions more than $L$ collisions are possible for every $n\ge3$ \cite{burdzyduarte}. And I call
+\[
+c_k=\log_{10}\frac{P(\ge k-1)}{P(\ge k)}
+\]
+the \emph{cost} of collision $k$. A cost of 2 means that of the throws with at least $k-1$ collisions only one in a hundred has a $k$-th. A cost of 2.3 means one in 200, and a cost of 2.7 one in 500. The tables give probabilities in the same way, as $-\log_{10}P(\ge k)$. A value of 6.5 there means one throw in $10^{6.5}$, which is about three million. So larger numbers mean rarer chains.
+
+The findings are these.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item For three to seven discs in the plane the cost rises with every collision up to $L$. For three to five discs it then jumps: the rise at collision $L+1$ is much larger than the rises before it. For six discs this extra rise is small. For seven discs I see none, and for eight the cost falls there.
+\item Past $L$ the cost falls or stays level, over three collisions for four discs, over six for five discs and over at least six for six to eight discs. For four and five discs it then rises sharply, although the data are thin there.
+\item This later cost gets smaller as $n$ grows. It grows a little with the dimension and when the balls start further apart.
+\end{enumerate}
+All of this is measured, not proved. The only thing proved is the theorem in the next section. Most of the work behind this note was done by Claude, an AI model, at my request. Where I write ``I'' in this note, also in the abstract, it often means Claude working for me. The last section says who did what.
+
+\medskip
+\noindent\textbf{What it is good for.} I know of no direct use. The question sits at the start of a longer road. Equations for thin gases are used, for example, to compute how a spacecraft re-enters the atmosphere \cite{dzanic}. The basic one treats two molecules that collide as strangers that have not met before. To prove that this follows from the motion of single balls has been a goal since Hilbert named it in 1900. A proof that holds for long times is about to appear \cite{dhm}, and a preprint of 2025 goes on from there to the equations of fluid flow \cite{dhmfluid}. In such proofs small tight groups, whose balls could collide many times in a short time, need separate care \cite[Section~2.4]{dhm}. This note measures how rare the extreme cases are for three to nine balls. The proofs do not need these numbers. The method is closer to daily life. The same kind of climbing has been used to estimate how likely a building is to fail in an earthquake \cite{aubeckquake}, and I only borrow it here. So this note is best read as a count of how often something happens. Such a count explains nothing by itself, but every later explanation has to fit it.
+
+\medskip
+\noindent\textbf{Earlier work.} Burago and Ivanov asked how large the set of starts with many collisions is, and left open what counts as many \cite[Section~1, question~2]{buragoivanov}. A recent list of open problems asks the same for exponentially many collisions \cite[Section~17]{bclq}. For many balls there is a first answer, posted on 27 December 2026 and not yet refereed. Zhang and Cui argue that in three dimensions the probability of at least $2^{\lfloor n/2\rfloor}$ later collisions lies between $e^{-Cn^2}$ and $e^{-cn^2/\log n}$ for large $n$ \cite{zhangcui}. Their count is smaller than $L$ for every $n$ from 3 to 13, so for the groups in this note it is not the rare event that I look at. On a line, with only later collisions counted, the full law of the number of collisions is known \cite{sbm}. For three balls the possible orders of collisions were worked out in the 1960s and 1970s. Sandri and Kritz described the regions of starts that belong to each order \cite{sandrikritz}, and Hoegy and Sengers studied which orders can happen \cite{hoegysengers}. Later the effect of one, two, three and four collisions in a row on properties of a gas such as its viscosity was computed \cite{sgp}. Those numbers carry weights that belong to the gas and are not plain probabilities. I have not found a measurement of plain probabilities for the total number of collisions in two or more dimensions. I searched on 30 December 2026. Of the older work on three balls I could read only summaries and parts, and I did not see its tables of numbers, so an earlier value may be hidden there.
+
+\section{Rows of neighbours}\label{chains}
+
+Why should a number that belongs to the line matter in the plane? Part of the answer is that a row of balls in which only neighbours meet cannot do better than $L$, however the row is bent. I leave out motions in which three balls touch at the same moment, and I do not count grazing contacts, in which two balls touch without changing their velocities.
+
+\begin{theorem}\label{chain}
+Let $n$ equal hard balls move in $\mathbb R^d$, $d\ge1$, without outside forces and so that no three of them ever touch at the same moment. Suppose the balls can be numbered so that every collision of the whole motion is between two balls with neighbouring numbers. Then there are at most $n(n-1)/2$ collisions.
+\end{theorem}
+
+The idea is to keep a score that can only go down. The score is never more than $n(n-1)/2$ and never less than zero. It does not rise while the balls fly freely, and every collision takes at least one away from it. So there can be at most $n(n-1)/2$ collisions.
+
+\begin{proof}
+Let $x_i$ and $v_i$ be the centre and the velocity of ball $i$. For $1\le i<n$ let $e_i$ be the unit vector from $x_i$ to $x_{i+1}$, and let $c_i=e_i\cdot(v_{i+1}-v_i)$, the rate at which the distance $|x_{i+1}-x_i|$ changes. Put $X_1=0$ and $X_{i+1}=X_i+c_i$, and let $I$ be the number of pairs $a<b$ with $X_a>X_b$. Only the differences of these numbers matter, so nothing changes if all of them are shifted by the same amount. This $I$ is the score, and $0\le I\le n(n-1)/2$ at every moment.
+
+If one $c_j$ gets larger and the others stay, then $X_{j+1},\dots,X_n$ all rise by the same amount, and $I$ cannot get larger. During free flight $x_{i+1}-x_i$ is a linear function of time and never zero, so its length is a convex function and $c_i$ never falls. Hence $I$ never rises during free flight.
+
+Now let balls $i$ and $i+1$ collide (if two pairs collide at the same moment, they have no ball in common, and the two steps can be taken one after the other). We have $c_i=-m<0$ just before. The collision changes $v_i$ to $v_i-m\,e_i$ and $v_{i+1}$ to $v_{i+1}+m\,e_i$. So $c_i$ becomes $m$, while $c_{i+1}$ changes by $-m\,e_i\cdot e_{i+1}\ge-m$ and $c_{i-1}$ by $-m\,e_{i-1}\cdot e_i\ge-m$. The other rates stay as they are. Compare this with a plain exchange of the two values $X_i>X_{i+1}$. The exchange lowers $I$ by exactly one, and it changes $c_i$ to $m$ and both neighbouring rates by exactly $-m$. The true rates after the collision are these or larger, so the true $I$ falls by at least one.
+
+So $I$ falls by at least one at every collision and never rises. This proves the theorem.
+\end{proof}
+
+This is a short consequence of a lemma of Duncan, who uses the comparison with an exchange for balls that touch in a row at one fixed packing \cite[Theorem~1 and Lemma~2]{duncan}. The lemma also says that extra rises of the rates do no harm. The only step added here is that free flight produces nothing but such rises. I have not found the version for moving balls stated elsewhere, but my search was limited.
+
+\begin{corollary}\label{ring}
+In a motion with more than $n(n-1)/2$ collisions, some ball meets at least three different balls, or some of the balls form a closed ring in which each one meets the next.
+\end{corollary}
+
+\begin{proof}
+Otherwise the graph that joins every two balls that ever meet has no closed ring and at most two edges at each ball. Such a graph consists of separate paths. Number the balls path by path and use the theorem.
+\end{proof}
+
+The bound is reached on the line. It is also reached near it: a motion on a line with different velocities and separate collision times keeps its $L$ collisions if the start is changed a little in any direction of $\mathbb R^d$, because each single collision and the final flying apart survive small changes. But for four and more balls most of the throws below that reach $L$ are not rows of this kind. So the theorem singles out $L$ and leaves the size of the step after it unexplained. Section~\ref{look} comes back to this.
+
+\section{What was measured}
+
+One \emph{throw} is a snapshot of the balls at one moment. It is drawn at random, and then the motion is followed from it in both directions, into the future and into the past. When I say that the balls start close together or far apart, I mean this snapshot. The $n$ centres are placed at random, uniformly, inside a large round region of radius $R$, on the condition that no two of the hard balls overlap. All velocity components are independent normal numbers. The hard balls have diameter 1. The radius is $R=\tfrac12(n/\varphi)^{1/d}$, so that the hard balls together fill a part $\varphi$ of the region, which I call the \emph{filled share}. The centres stay within $R-\tfrac12$ of its middle, so that no ball sticks out. Unless I say otherwise, $\varphi=0.1$ in the plane, $0.0316$ in three dimensions and $0.01$ in four. With these values $R=1.58\,n^{1/d}$ each time.
+
+The count does not change if the picture is shifted or turned, if a common velocity is added, if all velocities are multiplied by one number, or if time is reversed. So the unit of speed does not matter, and only the direction of the relative velocities does. The filled share $\varphi$ does matter. The way of throwing is a convention, and the probabilities up to $L$ depend on it a good deal. The costs past $L$ depend on it much less (Section~\ref{dilute}).
+
+\section{How it was measured}
+
+Counting random throws directly works down to about $10^{-8}$. For the rest I used a standard method for rare events, known as splitting, subset simulation or sequential Monte Carlo \cite{kahnharris,aubeck,cdfg}. In short, the program climbs:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Start with $M$ random throws. I call them the \emph{first throws}. Give each throw a score, which is its number of collisions $N$ plus a number below 1 that grows as one more collision comes closer to happening.
+\item Find the score that 40\% of the throws reach, or the next whole number if that is lower. This is the next level. Keep the throws that reach it, and copy them until there are $M$ again. Throws that were copied from the same earlier throw are called \emph{relatives}.
+\item Move every copy about at random, ten times, in such a way that the copies remain a fair sample of all random throws that reach the level. Then go on with step 2.
+\end{enumerate}
+$P(\ge k)$ is estimated by multiplying the fractions that were kept on the way to $k$. For example, if 40\% are kept five times in a row, the estimate is $0.4^5$, which is about 1\%. In this way 100\,000 throws can reach probabilities far below one in 100\,000.
+
+A move changes one ball's place, one ball's velocity or everything at once along a random direction (a slice move \cite{neal}), or it shifts the time along the true motion, or it draws a new overall speed. Each of these keeps the sample fair. A fourth kind, tried in 30\% of all cases, goes along the difference of two other throws, an idea of ter Braak \cite{terbraak}. I take two relatives, because the starts with long chains fill only very narrow and slanted regions, and a step in a random direction almost always leaves them. This move is exact for independent throws, but not quite for relatives. So I also made runs without it. Related Monte Carlo methods for rare events have been used before for the number of collisions of one particle in a gas of hard spheres \cite{visco}, and for rare starts of chaotic systems \cite{leitao}.
+
+\medskip
+\noindent\textbf{Errors.} The main cases were run between three and eight times with different random numbers, as Table~\ref{main} shows, and the other filled shares in Table~\ref{dilutetab} mostly once each. $M$ was between 80\,000 and 600\,000. The values given are averages of the estimated probabilities over all runs, weighted by $M$. No finished run of the planned size was left out. One run was cut off too early by a time limit and was made again with the same random numbers, and short test runs with fewer throws are not used. The error is one standard error, from the spread between the runs. With only three or four runs this error is itself uncertain by about half, so a small one can be luck. No error is given where there are fewer than three runs. The values along one curve come from the same runs, so a smooth curve does not mean that the errors are small.
+
+Every throw descends from one of the $M$ first throws. For the rarest counts, all throws that are left come from only a few of them. A run can then miss some of the ways to get a long chain, and its estimate of the probability will typically come out too small \cite{cmr}. Outside Table~\ref{fore} I give a value of the climbing program only if all runs reach it and at least 100 different first throws, counted over all runs together, stand behind it. The few values in the text that fall below this limit are named as thin. These do not count equally, because a few of them have most of the descendants. In one run with seven discs, 121 first throws were left at collision 26, and they count only like nine equal ones. So a value near this limit can easily be wrong by a few tenths of a power of ten.
+
+The levels and the sizes of the moves are chosen while the program runs. This makes the estimates slightly inexact. For methods of this kind the resulting bias is known to be of order $1/M$ \cite[Section~2.6]{chr}. I expect it to be well below the errors given, but I have not proved this for my own moves.
+
+\medskip
+\noindent\textbf{Checks.} (1) Direct counting. Table~\ref{direct} compares the climbing program with plain counting of random throws. Wherever more than 1\,000 throws were seen, the two agree to within 0.03 powers of ten, and plain counting shows the jump after $L$ for three and four discs, too. (2) No moves along relatives. Table~\ref{three} compares the main runs with runs in which this move was switched off. These exist for four to eight discs and for five balls in three dimensions, with two to four runs each. (3) A second program, written separately, with levels fixed in advance, no moves along relatives and its own code for the motion. It is in the same table. (4) Rounding. Long chains make small errors grow, so I replayed 114{,}420 saved throws from all levels with twice as many digits. In every one the number and the order of the collisions stayed the same.
+
+Where more than 3\,000 first throws are left, the three ways in Table~\ref{three} agree to within 0.05 powers of ten, but not always to within the standard errors. For five discs with at least twelve collisions the runs without moves along relatives give 10.66 instead of 10.61, and the second program gives 10.64. So the moves along relatives probably make the main probabilities a little too large, by up to about a tenth of their value here. The errors in the tables do not include this. For seven and eight discs the runs without these moves are also lower, with 13.93 instead of 13.84 at 21 collisions (two runs) and 17.98 instead of 17.95 at 28 (two runs). There the gap is 18\% and 8\% of the value. The costs around $L$ change by only a few hundredths in all these groups, so the findings do not depend on it. The runs without these moves show no jump for seven and eight discs, either. Where only a few hundred first throws are left the three ways differ by up to 0.35 powers of ten, which is a factor of 2.2, now in one direction and now in the other. So at the ends of the curves the errors printed in the tables are too small. The second program also agrees for four discs that start further apart ($\varphi=0.00625$), with 6.25 and 9.23 against 6.24 and 9.20 for six and seven collisions. The second program has no values for seven and more discs, for four, six and seven balls in three dimensions and for four dimensions. Of these, direct counting covers only four balls in three dimensions, up to seven collisions.
+
+A third program, in which single throws wander up and down the levels, was stopped before its values had settled. Counted from eleven collisions on, it makes long chains rarer than the main runs do, by about 0.1 powers of ten for five discs with 13 to 16 collisions and by 0.1 to 0.4 for five balls in three dimensions. It is among the data, and I do not use it.
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$d$ & $n$ & throws & $k$ & seen & direct & climbing\\
+\midrule
+2 & 3 & $10^{9}$ & 2 & 271{,}046{,}909 & 0.567\,$\pm$\,0.001 & 0.566\,$\pm$\,0.001\\
+ &  &  & 3 & 26{,}426{,}217 & 1.578\,$\pm$\,0.001 & 1.578\,$\pm$\,0.001\\
+ &  &  & 4 & 12{,}858 & 4.891\,$\pm$\,0.004 & 4.886\,$\pm$\,0.003\\
+\addlinespace[3pt]
+2 & 4 & $4\cdot10^{9}$ & 5 & 21{,}638{,}849 & 2.267\,$\pm$\,0.001 & 2.267\,$\pm$\,0.001\\
+ &  &  & 6 & 897{,}179 & 3.649\,$\pm$\,0.001 & 3.651\,$\pm$\,0.001\\
+ &  &  & 7 & 1{,}936 & 6.315\,$\pm$\,0.010 & 6.308\,$\pm$\,0.004\\
+ &  &  & 8 & 5 & 8.903\,$\pm$\,0.194 & 8.817\,$\pm$\,0.008\\
+\addlinespace[3pt]
+3 & 3 & $10^{9}$ & 2 & 90{,}947{,}432 & 1.041\,$\pm$\,0.001 & 1.040\,$\pm$\,0.001\\
+ &  &  & 3 & 3{,}669{,}989 & 2.435\,$\pm$\,0.001 & 2.434\,$\pm$\,0.001\\
+ &  &  & 4 & 1{,}245 & 5.905\,$\pm$\,0.012 & 5.883\,$\pm$\,0.005\\
+\addlinespace[3pt]
+3 & 4 & $2\cdot10^{9}$ & 5 & 350{,}661 & 3.756\,$\pm$\,0.001 & 3.756\,$\pm$\,0.003\\
+ &  &  & 6 & 5{,}851 & 5.534\,$\pm$\,0.006 & 5.527\,$\pm$\,0.003\\
+ &  &  & 7 & 18 & 8.046\,$\pm$\,0.102 & 8.232\,$\pm$\,0.005\\
+\bottomrule
+\end{tabular}
+\caption{Direct counting against climbing. ``Seen'' is the number of throws with at least $k$ collisions. The last two columns give $-\log_{10}P(\ge k)$ with one standard error. An error below one unit of the last digit is given as one unit. Values without an error come from fewer than three runs.}
+\label{direct}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}rrrlllr@{}}
+\toprule
+$d$ & $n$ & $k$ & main runs & without relatives & second program & first throws\\
+\midrule
+2 & 4 & 6 & 3.65\,$\pm$\,0.01 & 3.65\,$\pm$\,0.01 & -- & 71{,}185\\
+ &  & 7 & 6.31\,$\pm$\,0.01 & 6.31\,$\pm$\,0.01 & -- & 23{,}049\\
+ &  & 8 & 8.82\,$\pm$\,0.01 & 8.81\,$\pm$\,0.01 & -- & 6{,}738\\
+ &  & 9 & 11.06\,$\pm$\,0.01 & 11.08\,$\pm$\,0.02 & -- & 2{,}548\\
+\addlinespace[3pt]
+2 & 5 & 10 & 6.51\,$\pm$\,0.01 & 6.52\,$\pm$\,0.01 & 6.51 & 26{,}114\\
+ &  & 11 & 8.67\,$\pm$\,0.01 & 8.69\,$\pm$\,0.01 & 8.70 & 10{,}058\\
+ &  & 12 & 10.61\,$\pm$\,0.01 & 10.66\,$\pm$\,0.01 & 10.64 & 3{,}299\\
+ &  & 13 & 12.52\,$\pm$\,0.01 & 12.57\,$\pm$\,0.01 & 12.48 & 1{,}163\\
+ &  & 14 & 14.44\,$\pm$\,0.02 & 14.44\,$\pm$\,0.05 & 14.24 & 383\\
+ &  & 15 & 16.10\,$\pm$\,0.02 & 16.06\,$\pm$\,0.06 & 15.75 & 118\\
+ &  & 16 & 17.48\,$\pm$\,0.06 & 17.40\,$\pm$\,0.09 & -- & 234\\
+\addlinespace[3pt]
+2 & 6 & 15 & 9.99\,$\pm$\,0.01 & 10.00 & 10.00 & 4{,}110\\
+ &  & 16 & 11.76\,$\pm$\,0.01 & 11.77 & 11.76 & 2{,}582\\
+ &  & 17 & 13.35\,$\pm$\,0.01 & 13.36 & 13.36 & 1{,}493\\
+ &  & 18 & 14.88\,$\pm$\,0.02 & 14.92 & 14.94 & 741\\
+ &  & 19 & 16.36\,$\pm$\,0.04 & 16.47 & 16.33 & 358\\
+ &  & 20 & 17.71\,$\pm$\,0.06 & 17.92 & 17.61 & 177\\
+ &  & 21 & 19.08\,$\pm$\,0.08 & 19.36 & -- & 179\\
+\addlinespace[3pt]
+2 & 7 & 21 & 13.84\,$\pm$\,0.02 & 13.93 & -- & 1{,}919\\
+ &  & 22 & 15.28\,$\pm$\,0.03 & 15.35 & -- & 1{,}363\\
+ &  & 23 & 16.61\,$\pm$\,0.04 & 16.68 & -- & 939\\
+ &  & 24 & 17.88\,$\pm$\,0.04 & 17.98 & -- & 619\\
+ &  & 25 & 19.09\,$\pm$\,0.06 & 19.26 & -- & 413\\
+ &  & 26 & 20.25\,$\pm$\,0.08 & 20.54 & -- & 282\\
+ &  & 27 & 21.38\,$\pm$\,0.11 & 21.73 & -- & 186\\
+\addlinespace[3pt]
+2 & 8 & 28 & 17.95\,$\pm$\,0.01 & 17.98 & -- & 808\\
+ &  & 29 & 19.11\,$\pm$\,0.02 & 19.13 & -- & 578\\
+ &  & 30 & 20.23\,$\pm$\,0.04 & 20.23 & -- & 416\\
+ &  & 31 & 21.32\,$\pm$\,0.06 & 21.27 & -- & 300\\
+ &  & 32 & 22.37\,$\pm$\,0.08 & 22.25 & -- & 222\\
+ &  & 33 & 23.39\,$\pm$\,0.12 & 23.21 & -- & 164\\
+ &  & 34 & 24.38\,$\pm$\,0.20 & 24.16 & -- & 121\\
+\addlinespace[3pt]
+3 & 5 & 10 & 9.65\,$\pm$\,0.01 & 9.67 & 9.67 & 6{,}860\\
+ &  & 11 & 11.82\,$\pm$\,0.01 & 11.85 & 11.86 & 3{,}525\\
+ &  & 12 & 13.80\,$\pm$\,0.03 & 13.83 & 13.87 & 1{,}255\\
+ &  & 13 & 15.78\,$\pm$\,0.04 & 15.72 & 15.91 & 417\\
+ &  & 14 & 17.77\,$\pm$\,0.10 & 17.76 & 17.99 & 100\\
+\bottomrule
+\end{tabular}
+\caption{$-\log_{10}P(\ge k)$ by the main runs, by runs without moves along relatives, and by the second program. The last column counts the different first throws behind each value in the row and gives the smallest of these counts. Values without an error come from fewer than three runs.}
+\label{three}
+\end{table}
+
+\section{Results}
+
+\subsection{Discs in the plane}
+Figure~\ref{odds} shows the probabilities, Figure~\ref{cost} the costs and Table~\ref{main} the numbers around $L$. Table~\ref{all} on the last page lists all measured values.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.97\linewidth,height=7.4cm,xmin=0,xmax=42,ymin=-31,ytick={-30,-25,-20,-15,-10,-5,0},ymax=1,xlabel={number of collisions $k$},ylabel={$\log_{10}P(\ge k)$},
+ axis lines=left,ymajorgrids,grid style={black!10},tick align=outside,tick style={black!50},label style={font=\small},tick label style={font=\small},clip=false]
+\addplot[c3,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.138) (2,-0.566) (3,-1.578) (4,-4.886)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c3,fill=white] coordinates {(3,-1.578)};
+\node[font=\small,anchor=north] at (axis cs:4,-5.09) {$n=3$};
+\addplot[c4,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.048) (2,-0.223) (3,-0.600) (4,-1.255) (5,-2.267) (6,-3.651) (7,-6.308) (8,-8.817) (9,-11.064) (10,-16.284)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c4,fill=white] coordinates {(6,-3.651)};
+\node[font=\small,anchor=north] at (axis cs:10,-16.48) {$4$};
+\addplot[c5,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.015) (2,-0.086) (3,-0.257) (4,-0.567) (5,-1.046) (6,-1.717) (7,-2.595) (8,-3.681) (9,-4.971) (10,-6.510) (11,-8.672) (12,-10.615) (13,-12.521) (14,-14.444) (15,-16.103) (16,-17.477) (17,-19.930) (18,-22.583)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c5,fill=white] coordinates {(10,-6.510)};
+\node[font=\small,anchor=north] at (axis cs:18,-22.78) {$5$};
+\addplot[c6,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.004) (2,-0.030) (3,-0.104) (4,-0.256) (5,-0.508) (6,-0.874) (7,-1.368) (8,-1.996) (9,-2.758) (10,-3.653) (11,-4.676) (12,-5.820) (13,-7.081) (14,-8.460) (15,-9.994) (16,-11.757) (17,-13.347) (18,-14.881) (19,-16.356) (20,-17.709) (21,-19.085) (22,-20.545) (23,-21.879) (24,-23.277)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c6,fill=white] coordinates {(15,-9.994)};
+\node[font=\small,anchor=north] at (axis cs:24,-23.48) {$6$};
+\addplot[c7,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.001) (2,-0.009) (3,-0.039) (4,-0.108) (5,-0.237) (6,-0.441) (7,-0.728) (8,-1.106) (9,-1.581) (10,-2.153) (11,-2.823) (12,-3.588) (13,-4.443) (14,-5.383) (15,-6.401) (16,-7.487) (17,-8.642) (18,-9.851) (19,-11.117) (20,-12.443) (21,-13.841) (22,-15.284) (23,-16.611) (24,-17.882) (25,-19.095) (26,-20.253) (27,-21.381) (28,-22.495) (29,-23.655) (30,-24.896)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c7,fill=white] coordinates {(21,-13.841)};
+\node[font=\small,anchor=north] at (axis cs:30,-25.10) {$7$};
+\addplot[c8,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.000) (2,-0.003) (3,-0.013) (4,-0.041) (5,-0.102) (6,-0.209) (7,-0.373) (8,-0.601) (9,-0.899) (10,-1.271) (11,-1.718) (12,-2.237) (13,-2.833) (14,-3.500) (15,-4.237) (16,-5.038) (17,-5.900) (18,-6.819) (19,-7.790) (20,-8.802) (21,-9.854) (22,-10.942) (23,-12.056) (24,-13.196) (25,-14.360) (26,-15.549) (27,-16.750) (28,-17.945) (29,-19.106) (30,-20.227) (31,-21.316) (32,-22.369) (33,-23.387) (34,-24.383) (35,-25.348) (36,-26.279) (37,-27.187)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c8,fill=white] coordinates {(28,-17.945)};
+\node[font=\small,anchor=north] at (axis cs:37,-27.39) {$8$};
+\addplot[c9,line width=0.9pt,mark=*,mark size=0.8pt] coordinates {(1,-0.000) (2,-0.001) (3,-0.004) (4,-0.014) (5,-0.040) (6,-0.091) (7,-0.178) (8,-0.309) (9,-0.492) (10,-0.729) (11,-1.023) (12,-1.377) (13,-1.791) (14,-2.265) (15,-2.799) (16,-3.388) (17,-4.034) (18,-4.733) (19,-5.482) (20,-6.277) (21,-7.115) (22,-7.995) (23,-8.908) (24,-9.852) (25,-10.826) (26,-11.822) (27,-12.835) (28,-13.858) (29,-14.887) (30,-15.923) (31,-16.957) (32,-17.987) (33,-19.006) (34,-19.998) (35,-20.964) (36,-21.897) (37,-22.808) (38,-23.693) (39,-24.553) (40,-25.387)};
+\addplot[only marks,mark=o,mark size=3pt,line width=0.9pt,c9,fill=white] coordinates {(36,-21.897)};
+\node[font=\small,anchor=north] at (axis cs:40,-25.59) {$9$};
+\end{axis}
+\end{tikzpicture}
+\caption{Probability of at least $k$ collisions for $n$ discs in the plane, $\varphi=0.1$. The rings mark the line number $L=n(n-1)/2$. A value of $-5$ means one throw in 100\,000.}
+\label{odds}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.98\linewidth,height=7.0cm,xmin=-12,xmax=11,ymin=0,ymax=3.6,xlabel={collisions past the line number, $k-L$},ylabel={cost of collision $k$ (powers of ten)},
+ axis lines=left,ymajorgrids,grid style={black!10},tick align=outside,tick style={black!50},label style={font=\small},tick label style={font=\small},clip=false]
+\addplot[black!45,dashed] coordinates {(0,0) (0,3.6)};
+\addplot[c3,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-1,0.429) (0,1.011) (1,3.308)};
+\node[font=\small,anchor=west] at (axis cs:1.15,3.308) {$n=3$};
+\addplot[c4,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-4,0.175) (-3,0.377) (-2,0.655) (-1,1.012) (0,1.384) (1,2.657) (2,2.509) (3,2.247) (4,5.220)};
+\node[font=\small,anchor=west] at (axis cs:4.15,5.220) {$4$};
+\addplot[c5,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-8,0.070) (-7,0.172) (-6,0.310) (-5,0.478) (-4,0.671) (-3,0.879) (-2,1.085) (-1,1.291) (0,1.538) (1,2.162) (2,1.943) (3,1.906) (4,1.923) (5,1.659) (6,1.374) (7,2.453) (8,2.654)};
+\node[font=\small,anchor=west] at (axis cs:8.15,2.654) {$5$};
+\addplot[c6,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-12,0.074) (-11,0.152) (-10,0.252) (-9,0.366) (-8,0.493) (-7,0.628) (-6,0.762) (-5,0.895) (-4,1.023) (-3,1.145) (-2,1.261) (-1,1.379) (0,1.534) (1,1.763) (2,1.590) (3,1.534) (4,1.476) (5,1.353) (6,1.375) (7,1.461) (8,1.334) (9,1.398)};
+\node[font=\small,anchor=west] at (axis cs:9.15,1.398) {$6$};
+\addplot[c7,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-12,0.475) (-11,0.573) (-10,0.670) (-9,0.765) (-8,0.855) (-7,0.940) (-6,1.017) (-5,1.086) (-4,1.155) (-3,1.209) (-2,1.266) (-1,1.326) (0,1.398) (1,1.442) (2,1.327) (3,1.271) (4,1.213) (5,1.158) (6,1.128) (7,1.114) (8,1.160) (9,1.241)};
+\node[font=\small,anchor=west] at (axis cs:9.15,1.241) {$7$};
+\addplot[c8,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-12,0.801) (-11,0.862) (-10,0.920) (-9,0.970) (-8,1.012) (-7,1.052) (-6,1.088) (-5,1.113) (-4,1.141) (-3,1.164) (-2,1.189) (-1,1.200) (0,1.196) (1,1.161) (2,1.121) (3,1.089) (4,1.053) (5,1.018) (6,0.996) (7,0.965) (8,0.930) (9,0.908)};
+\node[font=\small,anchor=west] at (axis cs:9.15,0.908) {$8$};
+\addplot[c9,line width=0.9pt,mark=*,mark size=1.1pt] coordinates {(-12,0.943) (-11,0.974) (-10,0.997) (-9,1.013) (-8,1.024) (-7,1.029) (-6,1.036) (-5,1.035) (-4,1.029) (-3,1.020) (-2,0.992) (-1,0.966) (0,0.932) (1,0.912) (2,0.884) (3,0.861) (4,0.833)};
+\node[font=\small,anchor=west] at (axis cs:4.15,0.833) {$9$};
+\end{axis}
+\end{tikzpicture}
+\caption{The cost of each collision for $n$ discs in the plane, lined up at the line number. The first point to the right of the dashed line is collision $L+1$. The curves for six and more discs begin further to the left. The last points of the curves for five to nine discs rest on fewer than 300 first throws and can be wrong by a few tenths. They are printed in italics in Table~\ref{all}.}
+\label{cost}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$d$ & $n$ & $L$ & runs & $-\log_{10}P(\ge L)$ & $c_L$ & $c_{L+1}$ & mean of 3 & mean of 6 & times rarer\\
+\midrule
+2 & 3 & 3 & 8 & 1.58\,$\pm$\,0.01 & 1.01\,$\pm$\,0.01 & 3.31\,$\pm$\,0.01 & -- & -- & 2{,}000\\
+2 & 4 & 6 & 5 & 3.65\,$\pm$\,0.01 & 1.38\,$\pm$\,0.01 & 2.66\,$\pm$\,0.01 & 2.47\,$\pm$\,0.01 & -- & 300\\
+2 & 5 & 10 & 7 & 6.51\,$\pm$\,0.01 & 1.54\,$\pm$\,0.01 & 2.16\,$\pm$\,0.01 & 2.00\,$\pm$\,0.01 & 1.83\,$\pm$\,0.01 & 100\\
+2 & 6 & 15 & 6 & 9.99\,$\pm$\,0.01 & 1.53\,$\pm$\,0.01 & 1.76\,$\pm$\,0.01 & 1.63\,$\pm$\,0.01 & 1.52\,$\pm$\,0.01 & 43\\
+2 & 7 & 21 & 5 & 13.84\,$\pm$\,0.02 & 1.40\,$\pm$\,0.01 & 1.44\,$\pm$\,0.01 & 1.35\,$\pm$\,0.01 & 1.26\,$\pm$\,0.02 & 22\\
+2 & 8 & 28 & 4 & 17.95\,$\pm$\,0.01 & 1.20\,$\pm$\,0.01 & 1.16\,$\pm$\,0.01 & 1.12\,$\pm$\,0.02 & 1.07\,$\pm$\,0.03 & 13\\
+2 & 9 & 36 & 3 & 21.90\,$\pm$\,0.11 & 0.93\,$\pm$\,0.02 & 0.91\,$\pm$\,0.03 & 0.89\,$\pm$\,0.04 & -- & 8\\
+\addlinespace[3pt]
+3 & 3 & 3 & 7 & 2.43\,$\pm$\,0.01 & 1.39\,$\pm$\,0.01 & 3.45\,$\pm$\,0.01 & -- & -- & 2{,}800\\
+3 & 4 & 6 & 5 & 5.53\,$\pm$\,0.01 & 1.77\,$\pm$\,0.01 & 2.71\,$\pm$\,0.01 & 2.55\,$\pm$\,0.01 & -- & 360\\
+3 & 5 & 10 & 6 & 9.65\,$\pm$\,0.01 & 1.85\,$\pm$\,0.01 & 2.16\,$\pm$\,0.01 & 2.04\,$\pm$\,0.01 & 1.86\,$\pm$\,0.03 & 110\\
+3 & 6 & 15 & 5 & 14.44\,$\pm$\,0.01 & 1.68\,$\pm$\,0.01 & 1.67\,$\pm$\,0.02 & 1.61\,$\pm$\,0.03 & 1.46\,$\pm$\,0.07 & 40\\
+3 & 7 & 21 & 3 & 19.52\,$\pm$\,0.06 & 1.42\,$\pm$\,0.04 & 1.40\,$\pm$\,0.04 & 1.39\,$\pm$\,0.05 & -- & 25\\
+\addlinespace[3pt]
+4 & 3 & 3 & 6 & 3.03\,$\pm$\,0.01 & 1.63\,$\pm$\,0.01 & 3.71\,$\pm$\,0.01 & -- & -- & 5{,}100\\
+4 & 4 & 6 & 4 & 6.77\,$\pm$\,0.01 & 2.00\,$\pm$\,0.01 & 2.83\,$\pm$\,0.01 & 2.73\,$\pm$\,0.04 & -- & 530\\
+4 & 5 & 10 & 5 & 11.65\,$\pm$\,0.01 & 2.00\,$\pm$\,0.01 & 2.20\,$\pm$\,0.01 & 2.10\,$\pm$\,0.03 & -- & 130\\
+4 & 6 & 15 & 4 & 17.12\,$\pm$\,0.02 & 1.69\,$\pm$\,0.01 & 1.64\,$\pm$\,0.01 & 1.66\,$\pm$\,0.03 & -- & 46\\
+\bottomrule
+\end{tabular}
+\caption{The costs around the line number, in powers of ten. $c_L$ and $c_{L+1}$ are the costs of the collisions number $L$ and $L+1$. The next two columns give the mean cost over the first three and the first six collisions past $L$, as far as the data allow. The last column gives the mean over three as a plain factor. For three balls it gives the factor for collision four, which is the only one past $L$. An error below one unit of the last digit is given as one unit. Rows with fewer than three runs have no errors.}
+\label{main}
+\end{table}
+
+\medskip
+\noindent\textbf{Up to $L$.} For three to seven discs every collision up to number $L$ costs more than the one before. The cost of the last one, collision $L$, is similar for four to seven discs: it makes the chain between 24 and 35 times rarer. One throw of four discs in 4{,}500 has six collisions or more. For five discs with ten it is one in $3.2$ million, and for eight discs with 28 it is one in $10^{17.9}$.
+
+\medskip
+\noindent\textbf{The step after $L$.} Of the throws of four discs with at least six collisions, only one in 450 has a seventh. The step before that costs a factor of 24. For five discs the factor jumps from 35 to 145 and for six from 34 to 58. The cost also rises in the steps before $L$, so the fair comparison is between the rises. A rise of 0.37 means that a collision is about 2.4 times harder to get than the one before it, and a rise of 1.27 means that it is about 19 times harder. At $L$ and at $L+1$ the cost rises by 0.58 and 2.30 for three discs, 0.37 and 1.27 for four, 0.25 and 0.62 for five, 0.16 and 0.23 for six and 0.07 and 0.04 for seven. So for seven discs no jump is left. For three discs the fourth collision is also the last one possible, so there the step after $L$ cannot be told apart from the end of the curve. For four, five and six discs the cost falls again after the step, so there it is not just the approach to the end. For eight discs the cost has its highest point before $L$, near collision 27, and falls smoothly through $L$. For nine discs it is highest near collision 30 and falls from there on, also through $L$. So $L$ marks the curves of small groups, and the mark fades as the group grows.
+
+\medskip
+\noindent\textbf{After the step.} The cost now falls slowly or stays level, and it is lower for bigger groups, as the last columns of Table~\ref{main} show. The three collisions averaged there include the step to $L+1$ itself. Without it the mean costs of the next two are 2.38, 1.92, 1.56, 1.30, 1.10 and 0.87 for four to nine discs, so the trend does not come from the jump. A likely reason is that a bigger group has more ways to go on, but I have not tested this.
+
+\medskip
+\noindent\textbf{The far end.} Every curve must end at the largest possible count, which is not known for $n\ge4$. For three discs this is the step from four to five, which never happens. For four discs the tenth collision costs about 5.2, about twice as much as any collision before it. This value is thin, from 101 first throws, but every run and every filled share that I tried shows the step. For five discs collisions 17 and 18 are expensive again, with costs of 2.45 and 2.65. This may be the beginning of the final rise, but few first throws are left there, so I draw no conclusion from it. The start with 21 collisions \cite{five} is rarer than the last value I can give, which is $10^{-22.6}$ for 18. How much rarer, I cannot say. Very long chains can also come from regions of starts so thin that the program never enters them. So the ends of these curves say nothing about the largest possible count.
+
+\subsection{Three and four dimensions}
+Figure~\ref{dim} compares five balls in two, three and four dimensions.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5.8cm,xmin=1.5,xmax=18.5,ymin=0,ymax=4.4,xlabel={collision number $k$},ylabel={cost of collision $k$ (powers of ten)},xtick={2,4,...,18},
+ axis lines=left,ymajorgrids,grid style={black!10},tick align=outside,tick style={black!50},label style={font=\small},tick label style={font=\small},clip=false,
+ legend style={draw=none,font=\small,at={(0.03,0.97)},anchor=north west},legend cell align=left]
+\addplot[black!45,dashed,forget plot] coordinates {(10,0) (10,4.4)};
+\addplot[c8,mark=*,line width=0.9pt,mark size=1.6pt] coordinates {(2,0.070) (3,0.172) (4,0.310) (5,0.478) (6,0.671) (7,0.879) (8,1.085) (9,1.291) (10,1.538) (11,2.162) (12,1.943) (13,1.906) (14,1.923) (15,1.659) (16,1.374) (17,2.453) (18,2.654)};\addlegendentry{$d=2$}
+\addplot[cspace,mark=square*,line width=0.9pt,mark size=1.6pt] coordinates {(2,0.271) (3,0.463) (4,0.663) (5,0.870) (6,1.076) (7,1.272) (8,1.456) (9,1.630) (10,1.851) (11,2.165) (12,1.983) (13,1.982) (14,1.987) (15,1.695) (16,1.338)};\addlegendentry{$d=3$}
+\addplot[cfour,mark=triangle*,line width=0.9pt,mark size=1.6pt] coordinates {(2,0.455) (3,0.681) (4,0.897) (5,1.112) (6,1.311) (7,1.497) (8,1.667) (9,1.821) (10,1.998) (11,2.199) (12,1.976) (13,2.136) (14,2.487)};\addlegendentry{$d=4$}
+\end{axis}
+\end{tikzpicture}
+\caption{The cost of each collision for five balls in two, three and four dimensions. The dashed line marks $L=10$.}
+\label{dim}
+\end{figure}
+
+In three and four dimensions it is harder to get $L$ collisions. For five balls $-\log_{10}P(\ge10)$ is 6.5 in two dimensions, 9.7 in three and 11.7 in four. The costs past $L$ change much less. Table~\ref{main} shows that for four to six balls one more dimension adds at most 0.18 powers of ten to the mean cost of the first three collisions past $L$. For six balls the step from two to three dimensions makes no difference that I can measure. One more ball takes away between 0.37 and 0.62. For three balls the dimension matters more: collision four costs 3.31, 3.45 and 3.71 in two, three and four dimensions.
+
+The jump is there for three and four balls in each dimension. For five balls it is small in three dimensions, where the cost rises by 0.22 at collision 10 and by 0.31 at collision 11. In four dimensions I see none for five balls, with rises of 0.18 and 0.20, and none for six balls in three or four dimensions.
+
+I have no good explanation for why the costs past $L$ depend so little on the dimension. One possible hint is that long chains of a few balls in three dimensions seem to lie close to a plane. I saw this in some of the saved throws, but I give no numbers for it here and have not turned it into an argument.
+
+\subsection{Starting further apart}\label{dilute}
+
+\begin{table}[tbp]
+\centering\small
+\begin{tabular}{@{}rrlrrrrr@{}}
+\toprule
+$d$ & $n$ & $\varphi$ & runs & $-\log_{10}P(\ge L)$ & $c_L$ & $c_{L+1}$ & mean of 3\\
+\midrule
+2 & 3 & 0.4 & 1 & 0.95 & 0.75 & 3.24 & --\\
+ &  & 0.1 & 8 & 1.58 & 1.01 & 3.31 & --\\
+ &  & 0.025 & 1 & 2.29 & 1.23 & 3.60 & --\\
+ &  & 0.00625 & 1 & 3.06 & 1.46 & 3.73 & --\\
+\addlinespace[3pt]
+2 & 4 & 0.4 & 1 & 2.73 & 1.32 & 2.12 & 2.26\\
+ &  & 0.1 & 5 & 3.65 & 1.38 & 2.66 & 2.47\\
+ &  & 0.025 & 1 & 4.89 & 1.51 & 2.86 & 2.57\\
+ &  & 0.00625 & 1 & 6.24 & 1.66 & 2.96 & 2.69\\
+\addlinespace[3pt]
+2 & 5 & 0.1 & 7 & 6.51 & 1.54 & 2.16 & 2.00\\
+ &  & 0.025 & 1 & 8.33 & 1.63 & 2.35 & 2.16\\
+ &  & 0.00625 & 1 & 10.26 & 1.72 & 2.43 & 2.20\\
+\addlinespace[3pt]
+2 & 6 & 0.1 & 6 & 9.99 & 1.53 & 1.76 & 1.63\\
+ &  & 0.025 & 1 & 12.40 & 1.60 & 1.91 & 1.76\\
+\addlinespace[3pt]
+3 & 3 & 0.0316 & 7 & 2.43 & 1.39 & 3.45 & --\\
+ &  & 0.00395 & 1 & 3.83 & 1.72 & 3.62 & --\\
+ &  & 0.000494 & 1 & 5.29 & 2.03 & 3.66 & --\\
+\addlinespace[3pt]
+3 & 4 & 0.0316 & 5 & 5.53 & 1.77 & 2.71 & 2.55\\
+ &  & 0.00395 & 1 & 7.79 & 1.91 & 2.80 & 2.66\\
+ &  & 0.000494 & 1 & 10.16 & 2.03 & 2.86 & 2.63\\
+\bottomrule
+\end{tabular}
+\caption{The same measurement with other filled shares $\varphi$. Mostly one run per row, so there are no errors given.}
+\label{dilutetab}
+\end{table}
+
+If the balls start further apart, a long chain gets rarer, because all of them must first meet in one place. A simple count shows how much. Seen from their common centre, the $n$ balls are one point that moves in a straight line in $d(n-1)$ dimensions. To meet, it must hit a target of fixed size from a distance of order $R$, and the chance for this is of order $R^{-(d(n-1)-1)}$. The same exponent is used in kinetic theory \cite[Section~1.1]{apw}. Once the balls are together, it no longer matters from how far they came. So one expects $P(\ge k)$ to move a lot with $R$ and the costs to move much less.
+
+Table~\ref{dilutetab} shows this. When the filled share goes down by a factor of 64, from 0.4 to 0.00625, $R$ grows by a factor of 8, and for four discs the simple count gives a drop of 4.5 powers of ten. $P(\ge7)$ falls by 4.3 and $P(\ge8)$ by 4.7, but $P(\ge6)$ only by 3.5. So the count is good past $L$ and too large at $L$. For the same reason the first cost past $L$ still grows, from 2.12 to 2.96, while the mean over three collisions goes from 2.26 to 2.69.
+
+This is a rough argument and not a theorem. For three discs $P(\ge3)$ does not follow the power law. It is larger by a factor that grows like $\log R$, because the three collisions need not happen close together: after the first one the discs can fly a long way before the second. The same logarithm is known in the kinetic theory of discs \cite[Section~5]{ernst}. And when the balls start extremely far apart, it becomes cheaper for a smaller tight group to make $k$ collisions alone, if it can make that many at all. So the statement is about the range that I measured.
+
+\subsection{What the throws look like}\label{look}
+
+Each run saves 60 throws at each new number of collisions. They show the following.
+
+\medskip
+\noindent\textbf{Rows.} By Theorem~\ref{chain} no throw with more than $L$ collisions can be a row in which only neighbours meet. Among the saved throws with exactly $L$ collisions, the graph of colliding pairs is one such row for 62\% with three discs, 31\% with four, 15\% with five, 10\% with six and 5\% with seven. For eight discs I saw one in 345. In three dimensions it is 50\%, 9\% and 2\% for three, four and five balls. Several separate rows cannot occur here, because by the theorem they have fewer than $L$ collisions together. Past $L$ there was no row and no set of rows, as the theorem demands. So the theorem closes one road to further collisions just at $L$. But from four balls on most throws were not on that road. If a third of the throws of four discs with six collisions are rows and cannot go on, this alone makes a seventh collision 1.5 times harder to get. The measured factor goes from 24 to 450, so the seventh is 19 times harder to get than the sixth. So the theorem explains only a small part of the jump.
+
+\medskip
+\noindent\textbf{Nearly in a row.} Take the moment at which the balls are closest together, and draw the straight line that fits their centres best. I measure how far the centres lie from this line, compared with how far they lie from their common centre, both as root mean squares. The result is 0 for a perfect row. For points placed at random in the plane its median, the middle value, is about 0.4 for four points, 0.45 for five and 0.5 for six and seven. For four discs with 4, 5, 6, 7, 8 and 9 collisions the median is 0.43, 0.39, 0.31, 0.35, 0.40 and 0.59. The lowest value is at $L$. The same dip at $L$ is there for five discs. For six it is spread over 14 and 15 and for seven over 20 and 21, and for eight and nine it is gone. So for small groups in the plane, throws with $L$ collisions are somewhat closer to a row than chance would make them, and the way past $L$ leads away from that. In three dimensions I see no clear dip for four or more balls.
+
+\medskip
+\noindent\textbf{Few pairs.} In throws that have just reached $L$ only some of the pairs ever meet: on average 3.9 of 6 for four discs, 5.5 of 10 for five, 7.0 of 15 for six and 10.6 of 28 for eight. The rest of the collisions are repeats.
+
+\medskip
+These throws are related to each other, so all numbers in this section are rough.
+
+\section{Forecasts}
+
+Before several of the runs Claude wrote down what it expected, with the date and the time. Most of these forecasts simply continue the differences seen for smaller groups. Table~\ref{fore} lists those that gave a number for a probability or a cost. The file with the original wording is among the data. In its last part the time in the first line, 13:26, is a slip. The file was saved at 13:22:59, before those runs were started.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+ & forecast & measured & first throws & \\
+\midrule
+seven discs, $-\log_{10}P(\ge21)$ & 13.70 to 14.50 & 13.84 & 4{,}793 & held\\
+seven discs, mean cost from 21 to 31 & 1.20 to 1.40 & 1.24 & 93 & held\\
+eight discs, $-\log_{10}P(\ge28)$ & 17.80 to 19.00 & 17.95 & 1{,}452 & held\\
+eight discs, mean cost from 28 to 38 & 0.98 to 1.22 & 1.01 & 80 & held (see text)\\
+five balls, $d=4$, mean cost from 10 to 16 & 1.75 to 2.05 & 2.01 & 19 & held\\
+five balls, $d=4$, cost of collision 17 & at least 3.30 & 3.98 & 4 & held\\
+six balls, $d=4$, mean cost from 15 to 20 & 1.40 to 1.70 & 1.67 & 64 & held\\
+nine discs, $-\log_{10}P(\ge36)$ & 21.75 to 22.75 & 21.90 & 384 & held\\
+nine discs, mean cost from 36 to 46 & 0.69 to 0.89 & 0.86 & 38 & held (see text)\\
+seven balls, $d=3$, $-\log_{10}P(\ge21)$ & 19.40 to 20.40 & 19.52 & 723 & held\\
+seven balls, $d=3$, mean cost from 21 to 27 & 1.18 to 1.42 & 1.37 & 49 & held\\
+nine discs, $c_{37}/c_{36}$ & at most 1.15 & 0.98 & 285 & held\\
+seven balls, $d=3$, $c_{22}/c_{21}$ & at most 1.15 & 0.99 & 483 & held\\
+four discs, odds against a seventh after six & one in 450 & one in 463 & (counted) & held\\
+\bottomrule
+\end{tabular}
+\caption{Forecasts and outcomes. ``Mean cost'' is in powers of ten per collision. Outcomes are the values from all runs now available. The column before the last counts the first throws behind them. Outcomes with fewer than 100 first throws are weak tests, and those with fewer than 20 are hardly tests at all.}
+\label{fore}
+\end{table}
+
+Six remarks belong to the table. The forecast for eight discs from 28 to 38 collisions was first noted as a narrow miss, because the first run alone gave 0.97. A second run gave 1.06, and all runs together lie inside the range. The same happened with nine discs from 36 to 46 collisions. The first run gave 0.894 and missed narrowly, the next two gave 0.93 and 0.83, and all three together lie inside the range. For five balls in four dimensions, short test runs up to 13 collisions had already been seen, so only the part from 14 collisions on was unknown. The later runs of this case were planned to stop at 16 collisions, so the outcome for collision 17 comes from the first two runs alone. The number 450 for four discs was known from the climbing program and was only tested by plain counting. For seven discs the forecast did not say where the mean should end. I took ten collisions. Every shorter stretch of at least two collisions also lies inside the range, but the first collision after 21 alone costs 1.44 and lies just outside.
+
+Two more forecasts were about costs, without a number of their own. The costs up to $L$ were expected to be higher in three dimensions than in the plane. This was partly known before, and it held for three to six balls. Collision 17 of five balls was expected to cost more in four dimensions than in three. This held, but very few first throws stand behind it.
+
+Some forecasts were about the shape of the throws. Claude expected throws of seven discs to be closest to a row at exactly 21 collisions. This held only just, because throws with 20 collisions are as close. Several forecasts about balls in three dimensions failed. Throws there were also expected to be closest to a row at $L$, the number of different colliding pairs was expected to dip at $L$, as it does for five to seven discs, and the longest chains were expected to use $3n-6$ pairs. For five and six balls none of this showed clearly. For four balls there was no dip at six collisions either, but the longest chains, with ten collisions, did use all six pairs, as expected. One forecast is undecided: the longest chains of seven discs were expected to use 11 different pairs. The saved throws use about 10 at 39 and 40 collisions and 12 at 41, all from one run.
+
+\section{What is open}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Why is the step after $L$ so large for small groups, and why does it fade? The theorem gives a reason for the place of the step but not for its size.
+\item Why does the cost past $L$ depend so little on the dimension?
+\item Does the cost go to zero as $n$ grows, and how fast? The values up to nine discs fall at every step.
+\item How does this connect with large $n$? Burago and Ivanov leave open how many collisions count as many \cite[Section~1, question~2]{buragoivanov}. The newer list of problems \cite[Section~17]{bclq} and the bounds of Zhang and Cui \cite{zhangcui} are about exponentially many collisions, and nine balls are far from that.
+\end{itemize}
+The numbers also tell how long a search by random throws would take, and how much is gained by climbing.
+
+\section*{Data and programs}
+The programs, the output of every run, the saved throws and the forecasts are at \url{https://github.com/AcuitySync-Ben/five-discs/tree/main/how-rare}. The main program is \texttt{climb.cpp}. For the same seed it always gives the same output. Most of the runs used here were made with an earlier version, \texttt{smcs.cpp}, which takes the same steps but also stops after a given time. In a test with the same seed both gave the same numbers. The tables, the figures and most numbers in the text are made from the raw output by scripts that are among the files.
+
+\section*{How this note was made}
+After my note on five discs \cite{five} I asked Claude, an AI model made by Anthropic, what the question behind it was, and what we could learn from it. Claude proposed to measure how rare long chains are. Claude also wrote and ran the programs, made the forecasts, found the proof in Section~\ref{chains}, looked for earlier work, and wrote this text. Other instances of Claude were asked to attack the method, the proof and the numbers, and their objections led to many changes. No mathematician has checked this note.
+
+I have read this note, and I am responsible for what it says.
+
+I thank Daniel Duncan for the public preprint \cite{duncan}, whose lemma is the heart of Section~\ref{chains}.
+
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{apw} I. Ampatzoglou, N. Pavlovi\'c and W. Warner, Derivation of the higher order Boltzmann equation for hard spheres, preprint, 2024. \href{https://arxiv.org/abs/2409.05669}{arXiv:2409.05669}
+\bibitem{aubeck} S.-K. Au and J. L. Beck, Estimation of small failure probabilities in high dimensions by subset simulation, \emph{Probabilistic Engineering Mechanics} 16 (2001), 263--277. \href{https://doi.org/10.1016/S0266-8920(01)00019-4}{doi:10.1016/S0266-8920(01)00019-4}
+\bibitem{aubeckquake} S.-K. Au and J. L. Beck, Subset simulation and its application to seismic risk based on dynamic analysis, \emph{Journal of Engineering Mechanics} 129 (2003), 901--917. \href{https://doi.org/10.1061/(ASCE)0733-9399(2003)129:8(901)}{doi:10.1061/(ASCE)0733-9399(2003)129:8(901)}
+\bibitem{bclq} D. Burago, D. Chen, J. Lu and H. Qiu, Some open problems of geometric origin, \emph{Groups, Geometry, and Dynamics} 20 (2026), 1245--1270. \href{https://doi.org/10.4171/GGD/1020}{doi:10.4171/GGD/1020}
+\bibitem{bfk} D. Burago, S. Ferleger and A. Kononenko, Uniform estimates on the number of collisions in semi-dispersing billiards, \emph{Annals of Mathematics} 147 (1998), 695--708. \href{https://doi.org/10.2307/120962}{doi:10.2307/120962}
+\bibitem{buragoivanov} D. Burago and S. Ivanov, Examples of exponentially many collisions in a hard ball system, \emph{Ergodic Theory and Dynamical Systems} 41 (2021), 2754--2769. \href{https://doi.org/10.1017/etds.2020.54}{doi:10.1017/etds.2020.54}
+\bibitem{burdzyduarte} K. Burdzy and M. Duarte, A lower bound for the number of elastic collisions, \emph{Communications in Mathematical Physics} 372 (2019), 679--711. \href{https://doi.org/10.1007/s00220-019-03399-3}{doi:10.1007/s00220-019-03399-3}
+\bibitem{cdfg} F. C\'erou, P. Del Moral, T. Furon and A. Guyader, Sequential Monte Carlo for rare event estimation, \emph{Statistics and Computing} 22 (2012), 795--808. \href{https://doi.org/10.1007/s11222-011-9231-6}{doi:10.1007/s11222-011-9231-6}
+\bibitem{chr} F. C\'erou, P. H\'eas and M. Rousset, Adaptive reduced multilevel splitting, preprint, 2023. \href{https://arxiv.org/abs/2312.15256}{arXiv:2312.15256}
+\bibitem{cmr} F. C\'erou, S. Martel and M. Rousset, Fluctuations of rare event simulation with Monte Carlo splitting in the small noise asymptotics, preprint, 2022. \href{https://arxiv.org/abs/2212.04750}{arXiv:2212.04750}
+\bibitem{dhm} Y. Deng, Z. Hani and X. Ma, Long time derivation of the Boltzmann equation from hard sphere dynamics, \emph{Annals of Mathematics}, to appear. \href{https://arxiv.org/abs/2408.07818}{arXiv:2408.07818}
+\bibitem{dhmfluid} Y. Deng, Z. Hani and X. Ma, Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory, preprint, 2025. \href{https://arxiv.org/abs/2503.01800}{arXiv:2503.01800}
+\bibitem{duncan} D. Duncan, Hard-ball collisions beyond a single packing, preprint, Zenodo, November 2026. \href{https://doi.org/10.5281/zenodo.24597215}{doi:10.5281/zenodo.24597215}
+\bibitem{dzanic} T. Dzanic and L. Martinelli, Direct molecular gas dynamics simulations of re-entry vehicles via the Boltzmann equation, preprint, 2023. \href{https://arxiv.org/abs/2312.06567}{arXiv:2312.06567}
+\bibitem{ernst} M. H. Ernst, Bogoliubov Choh Uhlenbeck theory: cradle of modern kinetic theory, preprint, 1997. \href{https://arxiv.org/abs/cond-mat/9707146}{arXiv:cond-mat/9707146}
+\bibitem{hoegysengers} W. R. Hoegy and J. V. Sengers, Three-particle collisions in a gas of hard spheres, \emph{Physical Review A} 2 (1970), 2461--2471. \href{https://doi.org/10.1103/PhysRevA.2.2461}{doi:10.1103/PhysRevA.2.2461}
+\bibitem{kahnharris} H. Kahn and T. E. Harris, Estimation of particle transmission by random sampling, \emph{National Bureau of Standards, Applied Mathematics Series} 12 (1951), 27--30.
+\bibitem{leitao} J. C. Leit\~ao, J. M. Viana Parente Lopes and E. G. Altmann, Importance sampling of rare events in chaotic systems, \emph{European Physical Journal B} 90 (2017), 181. \href{https://doi.org/10.1140/epjb/e2017-80054-3}{doi:10.1140/epjb/e2017-80054-3}
+\bibitem{five} B. Marsh, Five equal discs can collide twenty-one times, preprint, December 2026. \href{https://hexagonmath.org/2612.12279v1}{hexagon:2612.12279v1}
+\bibitem{murphycohen} T. J. Murphy and E. G. D. Cohen, Maximum number of collisions among identical hard spheres, \emph{Journal of Statistical Physics} 71 (1993), 1063--1080. \href{https://doi.org/10.1007/BF01049961}{doi:10.1007/BF01049961}
+\bibitem{neal} R. M. Neal, Slice sampling, \emph{Annals of Statistics} 31 (2003), 705--767. \href{https://doi.org/10.1214/aos/1056562461}{doi:10.1214/aos/1056562461}
+\bibitem{qiu} H. Qiu, Example of exponential many collisions of identical hard disks in the plane, preprint, October 2026. \href{https://arxiv.org/abs/2610.14282v2}{arXiv:2610.14282v2}
+\bibitem{sbm} S. Sabhapandit, I. Bena and S. N. Majumdar, Statistics of the total number of collisions and the ordering time in a freely expanding hard-point gas, \emph{Journal of Statistical Mechanics} (2008), P05012. \href{https://doi.org/10.1088/1742-5468/2008/05/P05012}{doi:10.1088/1742-5468/2008/05/P05012}
+\bibitem{sandrikritz} G. Sandri and A. H. Kritz, Approach to the $N$-body problem with hard-sphere interaction applied to the collision domains of three bodies, \emph{Physical Review} 150 (1966), 92--100. \href{https://doi.org/10.1103/PhysRev.150.92}{doi:10.1103/PhysRev.150.92}
+\bibitem{sgp} J. V. Sengers, D. T. Gillespie and J. J. Perez-Esandi, Three-particle collision effects in the transport properties of a gas of hard spheres, \emph{Physica A} 90 (1978), 365--409. \href{https://doi.org/10.1016/0378-4371(78)90001-8}{doi:10.1016/0378-4371(78)90001-8}
+\bibitem{terbraak} C. J. F. ter Braak, A Markov chain Monte Carlo version of the genetic algorithm Differential Evolution: easy Bayesian computing for real parameter spaces, \emph{Statistics and Computing} 16 (2006), 239--249. \href{https://doi.org/10.1007/s11222-006-8769-1}{doi:10.1007/s11222-006-8769-1}
+\bibitem{vaserstein} L. N. Vaserstein, On systems of particles with finite-range and/or repulsive interactions, \emph{Communications in Mathematical Physics} 69 (1979), 31--56. \href{https://doi.org/10.1007/BF01941323}{doi:10.1007/BF01941323}
+\bibitem{visco} P. Visco, F. van Wijland and E. Trizac, Collisional statistics of the hard-sphere gas, \emph{Physical Review E} 77 (2008), 041117. \href{https://doi.org/10.1103/PhysRevE.77.041117}{doi:10.1103/PhysRevE.77.041117}
+\bibitem{zhangcui} X. Zhang and Z. Cui, The phase volume of exponentially many hard sphere collisions, note, December 2026. \url{https://github.com/DelicateNorman/hard-sphere-collision-tails}
+\end{thebibliography}
+
+\begin{table}[!ht]
+\centering\scriptsize\setlength{\tabcolsep}{3.1pt}\renewcommand{\arraystretch}{.88}
+\begin{tabular}{@{}rrrrrrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{$d=2$} & \multicolumn{5}{c}{$d=3$} & \multicolumn{4}{c}{$d=4$}\\
+\cmidrule(lr){2-8}\cmidrule(lr){9-13}\cmidrule(lr){14-17}
+$k$ & $n=3$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ & $n=8$ & $n=9$ & $n=3$ & $n=4$ & $n=5$ & $n=6$ & $n=7$ & $n=3$ & $n=4$ & $n=5$ & $n=6$\\
+\midrule
+1 & 0.14 & 0.05 & 0.02 & 0.00 & 0.00 & 0.00 & 0.00 & 0.32 & 0.18 & 0.10 & 0.06 & 0.03 & 0.47 & 0.31 & 0.21 & 0.15\\
+2 & 0.57 & 0.22 & 0.09 & 0.03 & 0.01 & 0.00 & 0.00 & 1.04 & 0.60 & 0.37 & 0.23 & 0.14 & 1.40 & 0.94 & 0.67 & 0.49\\
+3 & \textbf{1.58} & 0.60 & 0.26 & 0.10 & 0.04 & 0.01 & 0.00 & \textbf{2.43} & 1.32 & 0.83 & 0.55 & 0.36 & \textbf{3.03} & 1.87 & 1.35 & 1.01\\
+4 & 4.89 & 1.25 & 0.57 & 0.26 & 0.11 & 0.04 & 0.01 & 5.88 & 2.36 & 1.50 & 1.01 & 0.69 & 6.74 & 3.16 & 2.25 & 1.71\\
+5 &  & 2.27 & 1.05 & 0.51 & 0.24 & 0.10 & 0.04 &  & 3.76 & 2.37 & 1.62 & 1.15 &  & 4.78 & 3.36 & 2.56\\
+6 &  & \textbf{3.65} & 1.72 & 0.87 & 0.44 & 0.21 & 0.09 &  & \textbf{5.53} & 3.44 & 2.38 & 1.71 &  & \textbf{6.77} & 4.67 & 3.57\\
+7 &  & 6.31 & 2.60 & 1.37 & 0.73 & 0.37 & 0.18 &  & 8.23 & 4.72 & 3.28 & 2.39 &  & 9.60 & 6.17 & 4.71\\
+8 &  & 8.82 & 3.68 & 2.00 & 1.11 & 0.60 & 0.31 &  & 10.94 & 6.17 & 4.32 & 3.18 &  & 12.52 & 7.83 & 5.98\\
+9 &  & 11.06 & 4.97 & 2.76 & 1.58 & 0.90 & 0.49 &  & 13.18 & 7.80 & 5.49 & 4.07 &  & 14.95 & 9.65 & 7.36\\
+10 &  & \textit{16.28} & \textbf{6.51} & 3.65 & 2.15 & 1.27 & 0.73 &  &  & \textbf{9.65} & 6.76 & 5.06 &  &  & \textbf{11.65} & 8.85\\
+11 &  &  & 8.67 & 4.68 & 2.82 & 1.72 & 1.02 &  &  & 11.82 & 8.14 & 6.14 &  &  & 13.85 & 10.42\\
+12 &  &  & 10.61 & 5.82 & 3.59 & 2.24 & 1.38 &  &  & 13.80 & 9.60 & 7.29 &  &  & 15.83 & 12.05\\
+13 &  &  & 12.52 & 7.08 & 4.44 & 2.83 & 1.79 &  &  & 15.78 & 11.14 & 8.52 &  &  & 17.96 & 13.72\\
+14 &  &  & 14.44 & 8.46 & 5.38 & 3.50 & 2.27 &  &  & 17.77 & 12.76 & 9.80 &  &  & \textit{20.45} & 15.43\\
+15 &  &  & 16.10 & \textbf{9.99} & 6.40 & 4.24 & 2.80 &  &  & \textit{19.47} & \textbf{14.44} & 11.13 &  &  &  & \textbf{17.12}\\
+16 &  &  & 17.48 & 11.76 & 7.49 & 5.04 & 3.39 &  &  & \textit{20.80} & 16.11 & 12.50 &  &  &  & 18.76\\
+17 &  &  & \textit{19.93} & 13.35 & 8.64 & 5.90 & 4.03 &  &  &  & 17.72 & 13.89 &  &  &  & 20.46\\
+18 &  &  & \textit{22.58} & 14.88 & 9.85 & 6.82 & 4.73 &  &  &  & 19.26 & 15.30 &  &  &  & \textit{22.11}\\
+19 &  &  &  & 16.36 & 11.12 & 7.79 & 5.48 &  &  &  & 20.62 & 16.70 &  &  &  & \textit{23.68}\\
+20 &  &  &  & 17.71 & 12.44 & 8.80 & 6.28 &  &  &  & \textit{21.94} & 18.11 &  &  &  & \\
+21 &  &  &  & 19.08 & \textbf{13.84} & 9.85 & 7.11 &  &  &  & \textit{23.18} & \textbf{19.52} &  &  &  & \\
+22 &  &  &  & 20.55 & 15.28 & 10.94 & 7.99 &  &  &  &  & 20.92 &  &  &  & \\
+23 &  &  &  & \textit{21.88} & 16.61 & 12.06 & 8.91 &  &  &  &  & 22.31 &  &  &  & \\
+24 &  &  &  & \textit{23.28} & 17.88 & 13.20 & 9.85 &  &  &  &  & \textit{23.69} &  &  &  & \\
+25 &  &  &  &  & 19.09 & 14.36 & 10.83 &  &  &  &  & \textit{25.05} &  &  &  & \\
+26 &  &  &  &  & 20.25 & 15.55 & 11.82 &  &  &  &  &  &  &  &  & \\
+27 &  &  &  &  & 21.38 & 16.75 & 12.83 &  &  &  &  &  &  &  &  & \\
+28 &  &  &  &  & \textit{22.50} & \textbf{17.95} & 13.86 &  &  &  &  &  &  &  &  & \\
+29 &  &  &  &  & \textit{23.66} & 19.11 & 14.89 &  &  &  &  &  &  &  &  & \\
+30 &  &  &  &  & \textit{24.90} & 20.23 & 15.92 &  &  &  &  &  &  &  &  & \\
+31 &  &  &  &  &  & 21.32 & 16.96 &  &  &  &  &  &  &  &  & \\
+32 &  &  &  &  &  & 22.37 & 17.99 &  &  &  &  &  &  &  &  & \\
+33 &  &  &  &  &  & \textit{23.39} & 19.01 &  &  &  &  &  &  &  &  & \\
+34 &  &  &  &  &  & \textit{24.38} & 20.00 &  &  &  &  &  &  &  &  & \\
+35 &  &  &  &  &  & \textit{25.35} & 20.96 &  &  &  &  &  &  &  &  & \\
+36 &  &  &  &  &  & \textit{26.28} & \textbf{21.90} &  &  &  &  &  &  &  &  & \\
+37 &  &  &  &  &  & \textit{27.19} & \textit{22.81} &  &  &  &  &  &  &  &  & \\
+38 &  &  &  &  &  &  & \textit{23.69} &  &  &  &  &  &  &  &  & \\
+39 &  &  &  &  &  &  & \textit{24.55} &  &  &  &  &  &  &  &  & \\
+40 &  &  &  &  &  &  & \textit{25.39} &  &  &  &  &  &  &  &  & \\
+\bottomrule
+\end{tabular}
+\caption{All measured values of $-\log_{10}P(\ge k)$, with $\varphi=0.1$, $0.0316$ and $0.01$ in two, three and four dimensions. Values in italics rest on fewer than 300 different first throws and can be wrong by a few tenths. The bold value in each column is the one at $k=L$.}
+\label{all}
+\end{table}
+
+\end{document}

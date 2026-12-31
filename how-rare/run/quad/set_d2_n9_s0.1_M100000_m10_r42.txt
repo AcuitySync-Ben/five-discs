@@ -1,0 +1,1 @@
+n=9 d=2 throws 2760, quad count = saved count 2760, same order in double and quad 2760, smallest relative margin 1.9e-07
