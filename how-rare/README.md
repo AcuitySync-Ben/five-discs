@@ -17,6 +17,7 @@ All of this is measured, not proved. The only thing proved in the note is a smal
 | `programs/rare4.cpp` | the second program, written separately |
 | `programs/lad.cpp` | the third program, stopped before its values had settled |
 | `run/` | the output of all runs, and the scripts that put them together |
+| `run/all-runs.csv` | the values of all runs of the climbing program in one table |
 | `run/old`, `run/new`, `run/set` | the main runs |
 | `run/off`, `run/off2` | runs without moves along relatives |
 | `run/second`, `run/third` | output of the second and the third program |
