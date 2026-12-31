@@ -1,6 +1,6 @@
 # How rare is a long chain of collisions?
 
-A few equal hard balls fly through empty space with no walls and bounce off each other. Place them at random, give them random velocities, and count all their collisions, before and after that moment. Long chains of collisions are possible, but how likely are they? This folder holds the note [how-rare.pdf](how-rare.pdf), the programs that measured it, and the output of every run.
+A few equal hard balls fly through empty space with no walls and bounce off each other. Place them at random, give them random velocities, and count all their collisions, before and after that moment. Long chains of collisions are possible, but how likely are they? This folder holds the note [how-rare.pdf](how-rare.pdf), published as [hexagon:2612.13542v1](https://hexagonmath.org/2612.13542v1), the programs that measured it, and the output of every run.
 
 All of this is measured, not proved. The only thing proved in the note is a small theorem about rows of balls.
 
